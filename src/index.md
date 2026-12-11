@@ -6,7 +6,7 @@ papel: quadriculado
 contagem:
   mostrar: true
   titulo: Férias do Sid
-  data: 2026-12-12
+  data: 2026-12-11
   inicio: 2026-11-23
   fim: Boas férias, Sid!
 blocos:
