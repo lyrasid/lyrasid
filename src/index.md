@@ -4,7 +4,7 @@ title: Sidcley Lyra
 foto: ''
 papel: quadriculado
 contagem:
-  mostrar: true
+  mostrar: false
   titulo: Férias do Sid
   data: 2026-12-11
   inicio: 2026-11-23
