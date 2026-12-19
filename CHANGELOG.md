@@ -4,6 +4,8 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.12 · 19.12.2026
 
+- **Página inicial mais enxuta:** Hábitos, Vida em semanas e a roleta entram junto das pastas, na seção "Abra uma pasta e explore"; a seção "Atalhos" deixou de existir.
+- **Contatos no rodapé:** Instagram, LinkedIn e e-mail agora ficam no rodapé de todas as páginas, sem precisar abrir o menu.
 - **Jogos da Steam em páginas, com a fonte de cada dado:** a lista mostra 25 jogos por vez, embaixo de cada duração aparecem os sites de onde ela veio e o grau de confiança, e uma nota explica a origem dos dados.
 
 ## Versão 0.11 · 18.12.2026

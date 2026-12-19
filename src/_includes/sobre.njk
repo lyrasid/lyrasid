@@ -36,8 +36,10 @@ layout: base.njk
   </section>
   {% endif %}
 
+  {#- Hábitos, Vida em semanas e Jogos não guardam itens: entram junto das pastas como atalhos de programa #}
+  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe", w: 156, h: 132 }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe", w: 88, h: 104 }, jogos: { img: "/midia/icones/dado.svg", exe: "roleta.exe", w: 96, h: 96 } } %}
   <section class="inicio-secao" aria-labelledby="abra-uma-pasta">
-    <h2 class="aba-titulo" id="abra-uma-pasta"><span class="aba-num">01</span>Abra uma pasta</h2>
+    <h2 class="aba-titulo" id="abra-uma-pasta"><span class="aba-num">01</span>Abra uma pasta e explore</h2>
     <ul class="area-pastas inicio-pastas">
       {%- for p in collections.paginas %}
       {%- set n = p | itensDaPagina(collections.textos, collections.estante) %}
@@ -48,6 +50,18 @@ layout: base.njk
           {#- "Desenhos&Pinturas" quebra depois do & na pasta estreita #}
           <span>{{ p.data.title | escape | replace("&amp;", "&amp;<wbr>") | safe }}</span>
           <small>{{ n }} {% if n == 1 %}item{% else %}itens{% endif %}</small>
+        </a>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+      {%- for p in collections.paginas %}
+      {%- set i = icones[p.data.tipo] %}
+      {%- if i %}
+      <li>
+        <a class="atalho" href="{{ p.url }}">
+          <span class="atalho-icone"><img src="{{ i.img }}" alt="" width="{{ i.w }}" height="{{ i.h }}"></span>
+          <span>{{ p.data.title }}</span>
+          <small>{{ i.exe }}</small>
         </a>
       </li>
       {%- endif %}
@@ -91,25 +105,4 @@ layout: base.njk
   </div>
   {% endif %}
 
-  {#- Hábitos e Vida em semanas não guardam itens: entram como atalhos de programa, não como pastas #}
-  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe", w: 156, h: 132 }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe", w: 88, h: 104 }, jogos: { img: "/midia/icones/dado.svg", exe: "roleta.exe", w: 96, h: 96 } } %}
-  {%- set atalhos = [] %}
-  {%- for p in collections.paginas %}{% if icones[p.data.tipo] %}{% set atalhos = (atalhos.push(p), atalhos) %}{% endif %}{% endfor %}
-  {% if atalhos.length %}
-  <section class="inicio-secao" aria-labelledby="atalhos-titulo">
-    <h2 class="aba-titulo" id="atalhos-titulo"><span class="aba-num">02</span>Atalhos</h2>
-    <ul class="atalhos">
-      {%- for p in atalhos %}
-      {%- set i = icones[p.data.tipo] %}
-      <li>
-        <a class="atalho" href="{{ p.url }}">
-          <span class="atalho-icone"><img src="{{ i.img }}" alt="" width="{{ i.w }}" height="{{ i.h }}"></span>
-          <span>{{ p.data.title }}</span>
-          <small>{{ i.exe }}</small>
-        </a>
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {% endif %}
 </div>
