@@ -4,7 +4,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.11 · 18.12.2026
 
-- **Jogos da Steam com roleta:** página nova (/jogos/) com a biblioteca da Steam, 209 jogos, para navegar por status, duração, história e modo, buscar por nome ou tipo e ordenar por duração ou horas jogadas. A roleta sorteia o próximo jogo entre os que passam pelos filtros, e vira atalho (roleta.exe) na página inicial.
+- **Jogos da Steam com roleta:** página nova (/jogos/) com a biblioteca da Steam, 209 jogos, para navegar por status, duração, história e modo, buscar por nome ou tipo e ordenar por duração ou horas jogadas. A roleta sorteia o próximo jogo entre os que passam pelos filtros, e vira atalho (roleta.exe) na página inicial. As durações para zerar foram conferidas em várias fontes (GOG, Deku Deals, TwoAverageGamers, Grouvee, guias e análises) e cada jogo traz o grau de confiança do dado.
 
 ## Versão 0.10 · 27.11.2026
 
