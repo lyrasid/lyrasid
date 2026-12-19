@@ -826,6 +826,56 @@ body.negado .console { color: #ff5f4e; animation: tremer .09s 4; }
   .semanas-grade i.mundo { box-shadow: inset 0 0 0 1px var(--vinho); }
 }
 
+/* ---------- jogos da Steam: filtros, roleta e lista ---------- */
+.jogos { max-width: 56rem; }
+.jogos-resumo { margin: 0 0 1.2rem; font-size: 1.05rem; }
+.jogos-rotulo { font-family: var(--f-sis); font-size: .95rem; letter-spacing: .02em; color: var(--tinta-2); }
+
+.jogos-filtros { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.75rem; }
+.jogos-busca { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; }
+.jogos-busca input { flex: 1 1 14rem; max-width: 22rem; padding: .2rem .5rem; font: inherit; font-size: .95rem; color: var(--tinta); background: var(--papel); border: 0; border-radius: 0; box-shadow: var(--relevo-fundo); }
+.jogos-grupos { display: flex; flex-direction: column; gap: .55rem; }
+.jogos-grupo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; }
+.jogos-grupo button { padding: .1rem 0; font: inherit; font-size: .95rem; color: var(--tinta); background: none; border: 0; border-bottom: 2px solid transparent; opacity: .5; cursor: pointer; transition: opacity .15s; }
+.jogos-grupo button:hover { opacity: .85; }
+.jogos-grupo button[aria-pressed="true"] { opacity: 1; border-bottom-color: var(--tinta); }
+.jogos-marca { font-size: .95rem; }
+.jogos-marca input { accent-color: var(--tinta); }
+
+/* a roleta: janela de computador antigo com a roda do lado do resultado */
+.jogos-janela { max-width: 46rem; margin-bottom: 2.5rem; background: var(--cinza-win); box-shadow: var(--relevo), 6px 6px 0 rgba(43, 29, 22, .22); }
+.jogos-barra { margin: 3px; padding: .3rem .45rem; font-family: var(--f-sis); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--papel); background: linear-gradient(90deg, var(--vinho), var(--vinho-2)); }
+.jogos-corpo { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.5rem 2rem; align-items: center; margin: 0 3px 3px; padding: 1.5rem; background: var(--papel); box-shadow: var(--relevo-fundo); }
+.roleta-palco { position: relative; width: 100%; aspect-ratio: 1; }
+.roleta-roda { display: block; width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(3px 4px 0 rgba(43, 29, 22, .2)); }
+.roleta-ponteiro { position: absolute; top: -.3rem; left: 50%; z-index: 2; translate: -50% 0; border: .7rem solid transparent; border-top: 1.5rem solid var(--vinho); border-bottom: 0; filter: drop-shadow(0 2px 0 rgba(43, 29, 22, .35)); }
+.roleta-girar { position: absolute; top: 50%; left: 50%; z-index: 1; translate: -50% -50%; width: 26%; aspect-ratio: 1; padding: 0; font-family: var(--f-sis); font-size: 1.3rem; line-height: .95; color: var(--tinta); background: var(--amarelo); border: 3px solid var(--tinta); border-radius: 50%; box-shadow: 0 3px 0 rgba(43, 29, 22, .35); cursor: pointer; }
+.roleta-girar:active:not(:disabled) { translate: -50% calc(-50% + 2px); box-shadow: 0 1px 0 rgba(43, 29, 22, .35); }
+.roleta-girar:disabled { color: var(--tinta-2); background: var(--cinza-win); cursor: default; }
+.roleta-pool { margin: 0 0 1rem; font-size: .95rem; color: var(--tinta-2); }
+.roleta-resultado { min-height: 7rem; }
+.roleta-resultado p { margin: 0; }
+.roleta-rotulo { font-family: var(--f-sis); font-size: 1.05rem; color: var(--musgo); text-transform: uppercase; }
+.roleta-nome { margin: .1rem 0 .4rem !important; font-family: "Schoolbell", cursive; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; color: var(--vinho); overflow-wrap: anywhere; }
+.roleta-detalhe { font-size: .95rem; }
+@media (max-width: 768px) { .jogos-corpo { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem; } .roleta-palco { max-width: 22rem; margin-inline: auto; } }
+
+/* a lista */
+.jogos-titulo-lista { margin: 0 0 .5rem; font-size: 1.4rem; }
+.jogos-tabela-rolagem { overflow-x: auto; }
+.jogos-tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.jogos-tabela th, .jogos-tabela td { padding: .35rem .8rem .35rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(43, 29, 22, .15); }
+.jogos-tabela td { white-space: nowrap; }
+.jogos-tabela thead th { font-family: var(--f-sis); font-size: 1.05rem; font-weight: 400; color: var(--tinta-2); border-bottom: 2px solid var(--tinta); }
+.jogos-tabela thead button { padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.jogos-tabela thead button:hover { color: var(--tinta); text-decoration: underline; }
+.jogos-tabela th[aria-sort="ascending"] button::after { content: " ▲"; font-size: .7em; }
+.jogos-tabela th[aria-sort="descending"] button::after { content: " ▼"; font-size: .7em; }
+.jogos-tabela tbody th { min-width: 13rem; font-weight: 700; }
+.jogos-tabela tbody small { display: block; font-size: .8rem; font-weight: 400; opacity: .65; }
+.jogos-selo { padding: 0 .35rem; font-family: var(--f-sis); font-size: .95rem; font-weight: 400; vertical-align: 1px; background: var(--postit); }
+.jogos-tabela .vazio { white-space: normal; font-style: italic; }
+
 /* ---------- Caderno de Save: peças da interface ---------- */
 /* Conteúdo é papel; interface (salvar, abrir, escolher) é janela. Botões em relevo, retos,
    com a letra do computador (VT323); o principal em amarelo; ligado = afundado. */
