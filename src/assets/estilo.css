@@ -225,6 +225,10 @@ figcaption p { margin: .4rem 0 0; }
 /* pé de todas as páginas: a versão leva ao registro de mudanças (/mudancas/); à direita, o "caminho" da página */
 .versao { position: absolute; z-index: 2; bottom: 1.5rem; left: clamp(1rem, 5vw, 4rem); right: clamp(1rem, 5vw, 4rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; font-family: var(--f-sis); font-size: 1rem; line-height: 1.1; color: var(--tinta-2); }
 .versao a { color: var(--vinho); }
+.versao .redes { gap: .6rem; }
+.versao .redes a { color: var(--tinta-2); }
+.versao .redes a:hover { color: var(--vinho); }
+.versao .redes svg { width: 1.25rem; height: 1.25rem; }
 @media print { .versao { display: none; } }
 
 /* ---------- adesivos ---------- */
@@ -1015,7 +1019,7 @@ h1 + .caminho { margin-top: -1rem; }
 @media (max-width: 768px) {
   .inicio { gap: 2.25rem; }
   .inicio-pastas { gap: 1rem 0; }
-  .inicio-pastas .pasta { width: 5.4rem; padding-inline: 0; }
+  .inicio-pastas :is(.pasta, .atalho) { width: 5.4rem; padding-inline: 0; }
   .novidades li { grid-template-columns: minmax(0, 1fr) auto; }
   .novidades li a { grid-column: 1 / -1; grid-row: 2; }
   .versao { position: static; margin-top: 3rem; }
