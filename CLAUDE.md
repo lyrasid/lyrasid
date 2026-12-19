@@ -34,7 +34,7 @@ Divulgação científica (filtro por tipo e ano), Textos, Fotografias, Desenhos 
 ## Páginas especiais
 - /habitos/: tracker mensal com 20 parâmetros em 5 grupos. Cores verde, amarelo, vermelho e cinza, pintura por arraste, gráfico de linha e visão do ano. Os dados ficam em dados/habitos.json, cifrados com AES-GCM (chave por PBKDF2 a partir da senha da página) e gravados pela API do GitHub. Perder a senha perde os dados.
 - /semanas/: a vida até os 80 anos numa grade de 52 semanas por linha, montada no navegador. Pode colorir por fase, estudo, trabalho ou moradia, e mostra acontecimentos pessoais e do mundo/Brasil (dados em semanas.json e mundo.json, editáveis no painel).
-- /jogos/: biblioteca da Steam (209 jogos) vinda de uma planilha, com filtros (status, duração, história, modo), busca, ordenação e uma roleta que sorteia o próximo jogo entre os filtrados. Os dados ficam em src/_data/jogos.csv (colunas separadas por ";", lidas por jogos.js) e não têm edição pelo painel: para atualizar, edite o CSV. Tudo é montado no navegador por src/assets/jogos.js.
+- /jogos/: biblioteca da Steam (209 jogos) vinda de uma planilha, com filtros (status, duração, história, modo), busca, ordenação, paginação e uma roleta que sorteia o próximo jogo entre os filtrados. Os dados ficam em src/_data/jogos.csv (colunas separadas por ";", lidas por jogos.js; a coluna fonte diz de onde veio cada duração) e não têm edição pelo painel: para atualizar, edite o CSV. Tudo é montado no navegador por src/assets/jogos.js.
 - /secreto/: piada interna. A senha é conferida no navegador, então nada ali é sigiloso.
 
 ## Convenções de trabalho

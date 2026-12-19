@@ -41,19 +41,35 @@ const COMPARAR = {
   j: (a, b) => a.j - b.j,
 };
 const duracao = (j) => (j.d != null ? `${num(j.d)} h` : j.f === "Sem fim / online" ? "sem fim" : "a verificar");
+// de onde veio a duração; sem fonte, é a estimativa da planilha original
+const fonte = (j) => (j.d != null ? `<small>${esc(j.o ? `${j.o} · confiança ${j.q.toLowerCase()}` : "estimativa sem fonte")}</small>` : "");
 
+const POR_PAGINA = 25;
+let pagina = 1;
 let filtrados = TODOS;
+let lista = TODOS; // os filtrados, já na ordem da tabela
+
+function desenharTabela() {
+  const paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+  $(".jogos-tabela tbody").innerHTML = lista.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA).map((j) =>
+    `<tr><th scope="row">${esc(j.n)}${j.c ? ` <span class="jogos-selo">começar por aqui</span>` : ""}<small>${esc(j.t === "?" ? "tipo a descobrir" : j.t)}</small></th>` +
+    `<td>${duracao(j)}${fonte(j)}</td><td>${esc(j.s)}</td><td>${j.j ? `${num(j.j)} h` : "—"}</td><td>${esc(j.m === "?" ? "—" : j.m)}</td></tr>`).join("") ||
+    `<tr><td colspan="5" class="vazio">Nenhum jogo com esses filtros.</td></tr>`;
+  $(".jogos-paginas").hidden = paginas === 1;
+  $(".jogos-paginas span").textContent = `página ${pagina} de ${paginas}`;
+  $(".jogos-paginas [data-passo='-1']").disabled = pagina === 1;
+  $(".jogos-paginas [data-passo='1']").disabled = pagina === paginas;
+}
+
 function filtrar() {
   filtrados = TODOS.filter(passa);
-  const lista = [...filtrados];
+  lista = [...filtrados];
+  pagina = 1;
   if (ordenar.campo) lista.sort((a, b) => (COMPARAR[ordenar.campo](a, b) || a.i - b.i) * (ordenar.baixo ? -1 : 1));
   $(".jogos-resumo").innerHTML = `<strong>${TODOS.length}</strong> jogos na biblioteca · <strong>${TODOS.filter((j) => j.c).length}</strong> para começar por aqui · ` +
     `<strong>${TODOS.filter((j) => j.s === "Nunca abri").length}</strong> que eu nunca abri` +
     (filtrados.length < TODOS.length ? ` · mostrando <strong>${filtrados.length}</strong>` : "");
-  $(".jogos-tabela tbody").innerHTML = lista.map((j) =>
-    `<tr><th scope="row">${esc(j.n)}${j.c ? ` <span class="jogos-selo">começar por aqui</span>` : ""}<small>${esc(j.t === "?" ? "tipo a descobrir" : j.t)}</small></th>` +
-    `<td>${duracao(j)}</td><td>${esc(j.s)}</td><td>${j.j ? `${num(j.j)} h` : "—"}</td><td>${esc(j.m === "?" ? "—" : j.m)}</td></tr>`).join("") ||
-    `<tr><td colspan="5" class="vazio">Nenhum jogo com esses filtros.</td></tr>`;
+  desenharTabela();
   document.querySelectorAll(".jogos-tabela th[scope=col]").forEach((th) => {
     const b = th.querySelector("button");
     th.setAttribute("aria-sort", b && b.dataset.ordem === ordenar.campo ? (ordenar.baixo ? "descending" : "ascending") : "none");
@@ -201,6 +217,13 @@ $(".jogos-tabela thead").addEventListener("click", (e) => {
   else if (ordenar.baixo === (campo === "j")) ordenar = { campo, baixo: !ordenar.baixo };
   else ordenar = { campo: "", baixo: false };
   filtrar();
+});
+$(".jogos-paginas").addEventListener("click", (e) => {
+  const passo = Number(e.target.closest("button[data-passo]")?.dataset.passo);
+  if (!passo) return;
+  pagina += passo;
+  desenharTabela();
+  $(".jogos-titulo-lista").scrollIntoView(); // volta ao começo da lista
 });
 botao.addEventListener("click", girar);
 // a roda é desenhada em pixels: redesenha se a janela mudar de tamanho

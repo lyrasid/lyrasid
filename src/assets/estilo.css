@@ -875,6 +875,12 @@ body.negado .console { color: #ff5f4e; animation: tremer .09s 4; }
 .jogos-tabela tbody small { display: block; font-size: .8rem; font-weight: 400; opacity: .65; }
 .jogos-selo { padding: 0 .35rem; font-family: var(--f-sis); font-size: .95rem; font-weight: 400; vertical-align: 1px; background: var(--postit); }
 .jogos-tabela .vazio { white-space: normal; font-style: italic; }
+.jogos-tabela td small { display: block; min-width: 9rem; max-width: 13rem; font-size: .75rem; line-height: 1.3; white-space: normal; opacity: .65; }
+.jogos-paginas { display: flex; justify-content: center; align-items: baseline; gap: 1rem; margin-top: 1rem; font-family: var(--f-sis); font-size: 1.05rem; }
+.jogos-paginas[hidden] { display: none; }
+.jogos-paginas button { padding: .15rem .7rem; font: inherit; color: var(--tinta); background: var(--cinza-win); border: 0; box-shadow: var(--relevo); white-space: nowrap; cursor: pointer; }
+.jogos-paginas button:disabled { color: var(--tinta-2); opacity: .5; cursor: default; }
+.jogos-fontes { margin-top: 1.5rem; font-size: .9rem; color: var(--tinta-2); }
 
 /* ---------- Caderno de Save: peças da interface ---------- */
 /* Conteúdo é papel; interface (salvar, abrir, escolher) é janela. Botões em relevo, retos,
