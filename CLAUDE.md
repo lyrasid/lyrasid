@@ -19,21 +19,22 @@ Site pessoal com cara de caderno: fundo de papel (texturas de fotos reais de pap
 3. Editar o Markdown e commitar.
 
 ## Estrutura
-- src/paginas/: páginas do menu. O campo `tipo` no frontmatter escolhe o modelo: seção (padrão), galeria, estante, pastas, habitos ou semanas.
+- src/paginas/: páginas do menu. O campo `tipo` no frontmatter escolhe o modelo: seção (padrão), galeria, estante, pastas, habitos, semanas ou jogos.
 - src/conteudo/: textos, cada um ligado a uma página (divulgação científica, receitas, textos, outros hobbys...).
 - src/estante/: livros, filmes, séries, jogos, músicas e shows, podcasts e coisas da internet, com nota, pausas e marca de releitura.
 - src/now/: postagens da página Now (/now/ e /now/antes/).
 - src/midia/: imagens e vídeos enviados pelo painel.
-- src/_data/: site.json, categorias.json, now.json, semanas.json, mundo.json, secreto.json, secoes.js.
+- src/_data/: site.json, categorias.json, now.json, semanas.json, mundo.json, secreto.json, secoes.js, jogos.csv (+ jogos.js, que lê o CSV).
 - src/_includes/: modelos (base, secao, galeria, estante, pastas, habitos, semanas, now, sobre, blocos...).
 - Regras de cada pasta nos *.11tydata.js; o resto em eleventy.config.js.
 
 ## Páginas
-Divulgação científica (filtro por tipo e ano), Textos, Fotografias, Desenhos & Pinturas, Plantas, Receitas (filtro por tipo e versão para impressão), Esportes (filtro por esporte), Estante, Outros hobbys, Trabalhos, Now, Hábitos, Vida em semanas, Mudanças (/mudancas/) e Secreto (/secreto/).
+Divulgação científica (filtro por tipo e ano), Textos, Fotografias, Desenhos & Pinturas, Plantas, Receitas (filtro por tipo e versão para impressão), Esportes (filtro por esporte), Estante, Outros hobbys, Trabalhos, Now, Hábitos, Vida em semanas, Jogos da Steam, Mudanças (/mudancas/) e Secreto (/secreto/).
 
 ## Páginas especiais
 - /habitos/: tracker mensal com 20 parâmetros em 5 grupos. Cores verde, amarelo, vermelho e cinza, pintura por arraste, gráfico de linha e visão do ano. Os dados ficam em dados/habitos.json, cifrados com AES-GCM (chave por PBKDF2 a partir da senha da página) e gravados pela API do GitHub. Perder a senha perde os dados.
 - /semanas/: a vida até os 80 anos numa grade de 52 semanas por linha, montada no navegador. Pode colorir por fase, estudo, trabalho ou moradia, e mostra acontecimentos pessoais e do mundo/Brasil (dados em semanas.json e mundo.json, editáveis no painel).
+- /jogos/: biblioteca da Steam (209 jogos) vinda de uma planilha, com filtros (status, duração, história, modo), busca, ordenação, paginação e uma roleta que sorteia o próximo jogo entre os filtrados. Os dados ficam em src/_data/jogos.csv (colunas separadas por ";", lidas por jogos.js; a coluna fonte diz de onde veio cada duração) e não têm edição pelo painel: para atualizar, edite o CSV. Tudo é montado no navegador por src/assets/jogos.js.
 - /secreto/: piada interna. A senha é conferida no navegador, então nada ali é sigiloso.
 
 ## Convenções de trabalho

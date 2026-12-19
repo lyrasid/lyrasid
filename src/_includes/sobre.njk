@@ -92,7 +92,7 @@ layout: base.njk
   {% endif %}
 
   {#- Hábitos e Vida em semanas não guardam itens: entram como atalhos de programa, não como pastas #}
-  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe", w: 156, h: 132 }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe", w: 88, h: 104 } } %}
+  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe", w: 156, h: 132 }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe", w: 88, h: 104 }, jogos: { img: "/midia/icones/dado.svg", exe: "roleta.exe", w: 96, h: 96 } } %}
   {%- set atalhos = [] %}
   {%- for p in collections.paginas %}{% if icones[p.data.tipo] %}{% set atalhos = (atalhos.push(p), atalhos) %}{% endif %}{% endfor %}
   {% if atalhos.length %}

@@ -451,6 +451,7 @@ collections:
           - { label: "Pastas (abrem em janela de computador antigo)", value: pastas }
           - { label: "Hábitos (habit tracker com senha)", value: habitos }
           - { label: "Vida em semanas", value: semanas }
+          - { label: "Jogos da Steam (lista com filtros e roleta)", value: jogos }
         hint: "Página nova precisa de uma coleção própria no painel para receber textos. Peça e eu crio."
       - &papel
         name: papel

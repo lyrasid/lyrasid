@@ -1,0 +1,61 @@
+---
+layout: base.njk
+---
+{#- A lista, os filtros e a roleta são montados pelo jogos.js no navegador, a partir de _data/jogos.csv. -#}
+<h1>{{ title }}</h1>
+{% include "caminho.njk" %}
+{% if intro %}<div class="texto intro">{{ intro | md | safe }}</div>{% endif %}
+
+<div class="jogos">
+  <p class="jogos-resumo" aria-live="polite"></p>
+
+  <div class="jogos-filtros">
+    <label class="jogos-busca">
+      <span class="jogos-rotulo">Buscar</span>
+      <input type="search" placeholder="nome ou tipo de jogo…" autocomplete="off">
+    </label>
+    <div class="jogos-grupos"></div>
+    <label class="jogos-marca"><input type="checkbox" data-comecar> só os de "começar por aqui"</label>
+  </div>
+
+  <section class="jogos-janela roleta" aria-labelledby="roleta-titulo">
+    <h2 class="jogos-barra" id="roleta-titulo">roleta.exe</h2>
+    <div class="jogos-corpo">
+      <div class="roleta-palco">
+        <span class="roleta-ponteiro" aria-hidden="true"></span>
+        <canvas class="roleta-roda" aria-hidden="true"></canvas>
+        <button type="button" class="roleta-girar">girar</button>
+      </div>
+      <div class="roleta-texto">
+        <p class="roleta-pool"></p>
+        <div class="roleta-resultado" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="jogos-titulo-lista">Todos os jogos</h2>
+  <div class="jogos-tabela-rolagem">
+    <table class="jogos-tabela">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button" data-ordem="n">Jogo</button></th>
+          <th scope="col"><button type="button" data-ordem="d">Duração</button></th>
+          <th scope="col"><button type="button" data-ordem="s">Status</button></th>
+          <th scope="col"><button type="button" data-ordem="j">Jogadas</button></th>
+          <th scope="col">Modo</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <nav class="jogos-paginas" aria-label="Páginas da lista">
+    <button type="button" data-passo="-1">‹ anterior</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-passo="1">próxima ›</button>
+  </nav>
+
+  <p class="jogos-fontes"><strong>Fonte dos dados:</strong> a lista, o status e as horas jogadas vêm da minha biblioteca da Steam, organizada numa planilha. A duração é o tempo da campanha principal, conferido em dezembro de 2026 nos sites que aparecem embaixo de cada número. Onde consta HowLongToBeat, o número é o que outros sites citam dele, sem consulta direta.</p>
+</div>
+
+<script type="application/json" id="dados-jogos">{{ jogos | dump | replace("<", "\\u003c") | safe }}</script>
+<script src="/assets/jogos.js?v={{ "/assets/jogos.js" | versao }}" type="module"></script>

@@ -2,6 +2,14 @@
 
 O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no funcionamento e na aparência; textos, fotos e itens da estante editados pelo painel ficam de fora (estão no [histórico de commits](https://github.com/lyrasid/lyrasid/commits/main)).
 
+## Versão 0.12 · 19.12.2026
+
+- **Jogos da Steam em páginas, com a fonte de cada dado:** a lista mostra 25 jogos por vez, embaixo de cada duração aparecem os sites de onde ela veio e o grau de confiança, e uma nota explica a origem dos dados.
+
+## Versão 0.11 · 18.12.2026
+
+- **Jogos da Steam com roleta:** página nova (/jogos/) com a biblioteca da Steam, 209 jogos, para navegar por status, duração, história e modo, buscar por nome ou tipo e ordenar por duração ou horas jogadas. A roleta sorteia o próximo jogo entre os que passam pelos filtros, e vira atalho (roleta.exe) na página inicial. As durações para zerar foram conferidas em várias fontes (GOG, Deku Deals, TwoAverageGamers, Grouvee, guias e análises) e cada jogo traz o grau de confiança do dado.
+
 ## Versão 0.10 · 27.11.2026
 
 - **Vida em semanas com aniversários:** todo 21 de junho já vivido aparece sozinho como acontecimento ("Aniversário de 10 anos"), sem precisar cadastrar um por um.
