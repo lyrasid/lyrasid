@@ -344,6 +344,16 @@ collections:
     fields:
       - { name: title, label: Título, widget: string }
       - { name: pagina, widget: hidden, default: trabalhos }
+      - name: categoria
+        label: Tipo
+        widget: relation
+        collection: fixas
+        file: categorias
+        value_field: "trabalhos.*.nome"
+        search_fields: ["trabalhos.*.nome"]
+        display_fields: ["trabalhos.*.nome"]
+        required: false
+        hint: "Alimenta o filtro da página: escolha \"voluntário\" nos trabalhos voluntários. Para criar um tipo novo: Sobre mim e redes → Tipos dos filtros."
       - *ano_texto
       - *local
       - *resumo
@@ -622,6 +632,14 @@ collections:
             widget: list
             summary: "{{fields.nome}}"
             hint: "Cada esporte vira um botão no filtro, nesta ordem. Esporte sem nenhum item não aparece. Ao renomear, troque também nos itens que já usavam o nome antigo."
+            fields:
+              - { name: nome, label: Nome, widget: string }
+          - name: trabalhos
+            label: Tipos de trabalho (Trabalhos)
+            label_singular: Tipo
+            widget: list
+            summary: "{{fields.nome}}"
+            hint: "Cada tipo vira um botão no filtro, nesta ordem. Tipo sem nenhum item não aparece. Ao renomear, troque também nos itens que já usavam o nome antigo."
             fields:
               - { name: nome, label: Nome, widget: string }
       - name: mudancas
