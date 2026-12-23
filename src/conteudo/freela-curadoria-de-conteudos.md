@@ -1,7 +1,7 @@
 ---
 title: "Curadoria de conteúdos"
 pagina: trajetoria
-categoria: freelas
+categoria: empregos e freelas
 ano: "2020-2023"
 links: []
 blocos:

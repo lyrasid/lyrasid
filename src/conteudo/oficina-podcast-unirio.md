@@ -1,12 +1,14 @@
 ---
 title: "Podcast: Do roteiro ao fone (UNIRIO)"
 pagina: trajetoria
-categoria: oficinas que dei
+categoria: eventos e oficinas
 ano: "2019"
 links: []
 blocos:
   - type: texto
     texto: |-
+      **Oficina que dei**
+
       Oficina na Semana de Biologia da UNIRIO.
     ao_lado: false
 ordem: 100

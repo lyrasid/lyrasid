@@ -1,7 +1,7 @@
 ---
 title: "Podcast IMUNE (SBI)"
 pagina: trajetoria
-categoria: freelas
+categoria: empregos e freelas
 ano: "2021-2022"
 links:
   - texto: "IMUNE no Spotify"

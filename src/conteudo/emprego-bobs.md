@@ -1,7 +1,7 @@
 ---
 title: "Bob's"
 pagina: trajetoria
-categoria: empregos
+categoria: empregos e freelas
 ano: "2011-2012"
 links: []
 blocos:

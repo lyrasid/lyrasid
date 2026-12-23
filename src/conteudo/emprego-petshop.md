@@ -1,7 +1,7 @@
 ---
 title: "Petshop"
 pagina: trajetoria
-categoria: empregos
+categoria: empregos e freelas
 ano: "2007-2018"
 links: []
 blocos:

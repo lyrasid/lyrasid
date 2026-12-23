@@ -1,7 +1,7 @@
 ---
 title: "Bolsa SBPC"
 pagina: trajetoria
-categoria: bolsas
+categoria: bolsas e prêmios
 ano: "2017-2018"
 links: []
 blocos:

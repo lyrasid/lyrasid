@@ -1,7 +1,7 @@
 ---
 title: "Freelas no Workana"
 pagina: trajetoria
-categoria: freelas
+categoria: empregos e freelas
 ano: "2017-2018"
 links: []
 blocos:

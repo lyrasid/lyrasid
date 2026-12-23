@@ -1,7 +1,7 @@
 ---
 title: "Melhor pôster de educação (CBM)"
 pagina: trajetoria
-categoria: prêmios
+categoria: bolsas e prêmios
 ano: "2019"
 links: []
 blocos:

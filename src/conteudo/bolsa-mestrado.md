@@ -1,7 +1,7 @@
 ---
 title: "Bolsa de mestrado"
 pagina: trajetoria
-categoria: bolsas
+categoria: bolsas e prêmios
 ano: "2018-2020"
 links: []
 blocos:

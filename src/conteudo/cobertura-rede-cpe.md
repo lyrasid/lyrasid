@@ -1,7 +1,7 @@
 ---
 title: "V Encontro Anual da Rede CpE"
 pagina: trajetoria
-categoria: coberturas
+categoria: eventos e oficinas
 ano: "2022"
 links:
   - texto: "Destaques do encontro"
@@ -9,6 +9,8 @@ links:
 blocos:
   - type: texto
     texto: |-
+      **Cobertura**
+
       Participei da cobertura do evento "V Encontro Anual da Rede CpE", no Museu do Amanhã, sob coordenação da jornalista Vanessa Brasil.
     ao_lado: false
 ordem: 90
