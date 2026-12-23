@@ -13,12 +13,20 @@ layout: base.njk
 {%- set comidas = itens | opcoesCampo("comida") %}
 {%- set tiposPlanta = itens | opcoesCampo("planta") %}
 {#- categorias criadas no painel, por página: divulgacao-cientifica -> categorias.divulgacao_cientifica -#}
-{%- set tiposCategoria = itens | opcoesCategoria(categorias[page.fileSlug | replace("-", "_")]) %}
+{%- set listaCategorias = categorias[page.fileSlug | replace("-", "_")] %}
+{%- set tiposCategoria = itens | opcoesCategoria(listaCategorias) %}
+{#- tipos que têm área (trajetória: estudos, trabalho) ganham uma linha acima deles -#}
+{%- set areas = itens | opcoesArea(listaCategorias) %}
 {#- a página é de plantas quando algum item tem ficha de planta: aí cabe o filtro vivas/no céu -#}
 {%- set temPlantas = itens | algumComBloco("planta") %}
 {% if anos.length or comidas.length or tiposPlanta.length or tiposCategoria.length or temPlantas %}
-<div class="filtros" role="group" aria-label="Filtrar">
-  {#- primeira linha: o tipo. As outras opções vêm abaixo, uma linha por vez. -#}
+<div class="filtros" role="group" aria-label="Filtrar"{% if abrir_em_tudo %} data-abrir-em-tudo{% endif %}>
+  {% if areas.length %}
+  <div class="filtros-linha">
+    {{ grupo("area", "área", areas) }}
+  </div>
+  {% endif %}
+  {#- primeira linha: o tipo (abaixo da área, se houver). As outras opções vêm abaixo, uma linha por vez. -#}
   {% if comidas.length or tiposPlanta.length or tiposCategoria.length %}
   <div class="filtros-linha">
     {{ grupo("comida", "tipo", comidas) }}
@@ -42,6 +50,7 @@ layout: base.njk
   data-f-comida="{{ item | campoDoItem('comida') }}"
   data-f-planta="{{ item | campoDoItem('planta') }}"
   data-f-categoria="{{ item | campoDoItem('categoria') }}"
+  data-f-area="{{ item | areaDoItem(listaCategorias) }}"
   data-f-estado="{% if d.viva == false %}no céu das plantas{% else %}vivas{% endif %}">
   <summary><h2 data-arquivo="{{ item.inputPath | arquivo }}" data-campo="title" data-editar="linha" data-rotulo="Subtítulo">{{ d.title }}</h2></summary>
   <div class="item">

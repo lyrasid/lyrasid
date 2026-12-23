@@ -329,13 +329,13 @@ collections:
       - *ordem
       - *oculto_texto
 
-  - name: trabalhos
-    label: Trabalhos
-    label_singular: Trabalho
+  - name: trajetoria
+    label: Trajetória
+    label_singular: Item da trajetória
     icon: work
-    description: Mesma estrutura da divulgação científica — ano, local, resumo e links.
+    description: Estudos e trabalho. O tipo decide a área (estudos ou trabalho) e alimenta os filtros; ano, local e links como na divulgação científica.
     folder: src/conteudo
-    filter: { field: pagina, value: trabalhos }
+    filter: { field: pagina, value: trajetoria }
     create: true
     delete: true
     extension: md
@@ -343,17 +343,17 @@ collections:
     sortable_fields: [ordem, title]
     fields:
       - { name: title, label: Título, widget: string }
-      - { name: pagina, widget: hidden, default: trabalhos }
+      - { name: pagina, widget: hidden, default: trajetoria }
       - name: categoria
         label: Tipo
         widget: relation
         collection: fixas
         file: categorias
-        value_field: "trabalhos.*.nome"
-        search_fields: ["trabalhos.*.nome"]
-        display_fields: ["trabalhos.*.nome"]
+        value_field: "trajetoria.*.nome"
+        search_fields: ["trajetoria.*.nome"]
+        display_fields: ["trajetoria.*.nome"]
         required: false
-        hint: "Alimenta o filtro da página: escolha \"voluntário\" nos trabalhos voluntários. Para criar um tipo novo: Sobre mim e redes → Tipos dos filtros."
+        hint: "Alimenta os filtros de área e tipo. Para criar um tipo novo: Sobre mim e redes → Tipos dos filtros."
       - *ano_texto
       - *local
       - *resumo
@@ -474,6 +474,7 @@ collections:
           - { label: Pautado (com margem), value: pautado }
           - { label: Liso (sem linhas), value: liso }
       - { name: intro, label: Texto de abertura, widget: markdown, required: false }
+      - { name: abrir_em_tudo, label: Abrir com todos os anos, widget: boolean, default: false, required: false, hint: "Desligado, a página abre no ano mais recente. Ligado, abre em \"tudo\" (bom para a Trajetória)." }
       - { name: oculto, label: Ocultar página, widget: boolean, default: false, required: false }
       - &adesivos
         name: adesivos
@@ -634,14 +635,15 @@ collections:
             hint: "Cada esporte vira um botão no filtro, nesta ordem. Esporte sem nenhum item não aparece. Ao renomear, troque também nos itens que já usavam o nome antigo."
             fields:
               - { name: nome, label: Nome, widget: string }
-          - name: trabalhos
-            label: Tipos de trabalho (Trabalhos)
+          - name: trajetoria
+            label: Tipos da Trajetória
             label_singular: Tipo
             widget: list
-            summary: "{{fields.nome}}"
-            hint: "Cada tipo vira um botão no filtro, nesta ordem. Tipo sem nenhum item não aparece. Ao renomear, troque também nos itens que já usavam o nome antigo."
+            summary: "{{fields.area}} → {{fields.nome}}"
+            hint: "Cada tipo vira um botão no filtro, nesta ordem, e pertence a uma área (estudos ou trabalho): escolher a área deixa só os tipos dela. Tipo sem nenhum item não aparece. Ao renomear, troque também nos itens que já usavam o nome antigo."
             fields:
               - { name: nome, label: Nome, widget: string }
+              - { name: area, label: Área, widget: select, options: [estudos, trabalho] }
       - name: mudancas
         label: Mudanças (/mudancas)
         file: CHANGELOG.md

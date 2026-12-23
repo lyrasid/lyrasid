@@ -1,6 +1,7 @@
 ---
 title: Métrica.Social
-pagina: trabalhos
+pagina: trajetoria
+categoria: empregos
 ano: 2022-2026
 local: Internet
 resumo: Gestor de projetos
@@ -13,7 +14,9 @@ blocos:
       2023-atualmente: Gestor de projetos
 
       2022-2023: Assistente de conteúdo
+
+      Projetos com Instituto E+ Transição Energética, Fundo Brasil, Conectas Direitos Humanos, Oxfam Brasil, ASA Transforma e MAB.
     ao_lado: false
-ordem: null
+ordem: 70
 oculto: false
 ---
