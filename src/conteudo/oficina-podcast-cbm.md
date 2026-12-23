@@ -1,7 +1,7 @@
 ---
 title: "Oficina de criação de podcasts de ciência (CBM)"
 pagina: trajetoria
-categoria: oficinas que dei
+categoria: eventos e oficinas
 ano: "2019"
 links: []
 blocos:

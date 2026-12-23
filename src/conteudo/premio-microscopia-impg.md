@@ -1,7 +1,7 @@
 ---
 title: "Prêmio de microscopia (IMPG)"
 pagina: trajetoria
-categoria: prêmios
+categoria: bolsas e prêmios
 ano: "2016"
 links: []
 blocos:

@@ -9,6 +9,7 @@ layout: base.njk
 {% if intro %}<div class="texto intro">{{ intro | md | safe }}</div>{% endif %}
 
 {% set itens = collections.textos | daPagina(page.fileSlug) %}
+{%- if mais_recentes_primeiro %}{% set itens = itens | maisRecentes %}{% endif %}
 {%- set anos = itens | opcoesAno %}
 {%- set comidas = itens | opcoesCampo("comida") %}
 {%- set tiposPlanta = itens | opcoesCampo("planta") %}

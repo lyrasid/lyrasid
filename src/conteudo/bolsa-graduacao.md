@@ -1,7 +1,7 @@
 ---
 title: "Bolsa de graduação"
 pagina: trajetoria
-categoria: bolsas
+categoria: bolsas e prêmios
 ano: "2014-2017"
 links: []
 blocos:

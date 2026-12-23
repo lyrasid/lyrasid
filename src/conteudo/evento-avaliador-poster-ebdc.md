@@ -1,7 +1,7 @@
 ---
 title: "Avaliador de pôster (EBDC)"
 pagina: trajetoria
-categoria: atuação em eventos
+categoria: eventos e oficinas
 ano: "2026"
 links:
   - texto: "Pôsteres do EBDC 2026"

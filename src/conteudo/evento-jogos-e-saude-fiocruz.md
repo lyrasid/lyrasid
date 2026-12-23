@@ -1,7 +1,7 @@
 ---
 title: "Evento de jogos e saúde (Fiocruz)"
 pagina: trajetoria
-categoria: atuação em eventos
+categoria: eventos e oficinas
 ano: "2023"
 links: []
 blocos:

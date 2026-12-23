@@ -183,6 +183,14 @@ export default function (eleventyConfig) {
     return meses;
   };
 
+  // página marcada com mais_recentes_primeiro (trajetória): pelo ano em que o item terminou e, no
+  // empate, pelo ano em que começou. Item sem ano vai para o fim; o resto do empate segue a ordem.
+  eleventyConfig.addFilter("maisRecentes", (itens) => {
+    const anos = (item) => anosEscritos(item.data.ano).map(Number);
+    const fim = (item) => Math.max(0, ...anos(item));
+    const comeco = (item) => Math.min(...anos(item), 9999);
+    return [...itens].sort((a, b) => fim(b) - fim(a) || comeco(b) - comeco(a));
+  });
   // ano escrito à mão (divulgação científica, fotografias): aceita "2024" e "2023–2026"
   eleventyConfig.addFilter("anosDoItem", (item) => anosEscritos(item.data.ano).join("|"));
   eleventyConfig.addFilter("opcoesAno", (itens) => unicos(itens.flatMap((i) => anosEscritos(i.data.ano))).sort().reverse());

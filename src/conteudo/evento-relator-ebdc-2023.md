@@ -1,7 +1,7 @@
 ---
 title: "Relator de grupo de trabalho (II EBDC)"
 pagina: trajetoria
-categoria: atuação em eventos
+categoria: eventos e oficinas
 ano: "2023"
 links:
   - texto: "GT no site do EBDC"

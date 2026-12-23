@@ -475,6 +475,7 @@ collections:
           - { label: Liso (sem linhas), value: liso }
       - { name: intro, label: Texto de abertura, widget: markdown, required: false }
       - { name: abrir_em_tudo, label: Abrir com todos os anos, widget: boolean, default: false, required: false, hint: "Desligado, a página abre no ano mais recente. Ligado, abre em \"tudo\" (bom para a Trajetória)." }
+      - { name: mais_recentes_primeiro, label: Mais recentes primeiro, widget: boolean, default: false, required: false, hint: "Ligado, os itens seguem o ano, do mais novo para o mais antigo, e o campo Ordem só desempata. Vale para páginas do tipo seção." }
       - { name: oculto, label: Ocultar página, widget: boolean, default: false, required: false }
       - &adesivos
         name: adesivos

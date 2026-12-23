@@ -1,7 +1,7 @@
 ---
 title: "Clipe Deuses Africanos"
 pagina: trajetoria
-categoria: freelas
+categoria: empregos e freelas
 ano: "2019"
 links:
   - texto: "Clipe no YouTube"

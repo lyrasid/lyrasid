@@ -1,7 +1,7 @@
 ---
 title: "Podcast Casamento à Milanesa"
 pagina: trajetoria
-categoria: freelas
+categoria: empregos e freelas
 ano: "2019"
 links: []
 blocos:

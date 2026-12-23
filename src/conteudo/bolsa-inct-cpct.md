@@ -1,7 +1,7 @@
 ---
 title: "Bolsa INCT-CPCT"
 pagina: trajetoria
-categoria: bolsas
+categoria: bolsas e prêmios
 ano: "2020-2022"
 links: []
 blocos:

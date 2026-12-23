@@ -1,7 +1,7 @@
 ---
 title: "Soapbox Science Brasil"
 pagina: trajetoria
-categoria: coberturas
+categoria: eventos e oficinas
 ano: "2019 e 2021"
 links:
   - texto: "Edição de 2019"

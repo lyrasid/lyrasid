@@ -1,7 +1,7 @@
 ---
 title: Métrica.Social
 pagina: trajetoria
-categoria: empregos
+categoria: empregos e freelas
 ano: 2022-2026
 local: Internet
 resumo: Gestor de projetos

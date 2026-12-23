@@ -1,7 +1,7 @@
 ---
 title: "Podcast: Do roteiro ao fone (UNIRIO)"
 pagina: trajetoria
-categoria: oficinas que dei
+categoria: eventos e oficinas
 ano: "2019"
 links: []
 blocos:
