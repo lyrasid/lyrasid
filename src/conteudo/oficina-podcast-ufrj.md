@@ -1,0 +1,17 @@
+---
+title: "Podcast de Ciência: do roteiro ao fone (UFRJ)"
+pagina: trajetoria
+categoria: oficinas que dei
+ano: "2019"
+links:
+  - texto: "Sidcley Lyra no SoundCloud"
+    url: "https://soundcloud.com/sidcley-lyra"
+blocos:
+  - type: texto
+    texto: |-
+      Oficina no Centro de Tecnologia da UFRJ.
+    ao_lado: false
+ordem: 100
+oculto: false
+date: 2026-09-29
+---

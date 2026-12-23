@@ -1,7 +1,7 @@
 ---
 title: Site da Feira EcoPopSol
-pagina: trabalhos
-categoria: voluntário
+pagina: trajetoria
+categoria: voluntariado
 ano: '2026'
 local: Barretos, SP
 resumo: Trabalho voluntário de criação do site da feira
@@ -24,6 +24,6 @@ blocos:
       - Página da 1ª edição da feira (20.12.2026, na Taverna do CLT), com galeria
       - Pensado primeiro para o celular
     ao_lado: false
-ordem: null
+ordem: 120
 oculto: false
 ---

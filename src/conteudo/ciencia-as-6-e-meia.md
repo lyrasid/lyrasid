@@ -2,9 +2,9 @@
 title: Ciência às 6 e Meia
 pagina: divulgacao-cientifica
 categoria: eventos produzidos
-ano: 2018-2019
+ano: '2018'
 local: Observatório do Amanhã, Museu do Amanhã - Rio de Janeiro
-resumo: Produção e curadoria do evento junto ao Leandro Lobo, Secretário Regional da SBPC/RJ (2018-2019).
+resumo: Produção e curadoria do evento junto ao Leandro Lobo, Secretário Regional da SBPC/RJ (2018).
 links: []
 blocos:
   - type: texto

@@ -194,6 +194,13 @@ export default function (eleventyConfig) {
     const presentes = new Set(itens.map((i) => texto(i, "categoria")));
     return (lista || []).map((c) => c.nome).filter((nome) => presentes.has(nome));
   });
+  // área da categoria (trajetória: estudos, trabalho): o item herda a do seu tipo, sem campo próprio
+  const areaDe = (item, lista) => (lista || []).find((c) => c.nome === texto(item, "categoria"))?.area ?? "";
+  eleventyConfig.addFilter("areaDoItem", areaDe);
+  eleventyConfig.addFilter("opcoesArea", (itens, lista) => {
+    const presentes = new Set(itens.map((i) => areaDe(i, lista)));
+    return unicos((lista || []).map((c) => c.area)).filter((area) => presentes.has(area));
+  });
   // estante: todo ano e todo mês que o item atravessou
   eleventyConfig.addFilter("anosDoPeriodo", (item) => unicos(periodo(item).map((m) => m.ano)).join("|"));
   // O mês anda junto do ano a que pertence: "2026-janeiro". Separados, o filtro deixava

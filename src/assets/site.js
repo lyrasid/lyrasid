@@ -394,9 +394,10 @@ if (barraFiltros) {
 
   // A página já abre no período mais recente: o último ano e, onde há meses, o último mês
   // dele. O "tudo" de cada eixo continua a um clique. Exceção: link direto para um item
-  // (#slug) de outro período — aí nada é pré-escolhido, senão ele sumiria.
+  // (#slug) de outro período — aí nada é pré-escolhido, senão ele sumiria. Página marcada
+  // para abrir em "tudo" (trajetória: vale a história inteira) também fica sem pré-escolha.
   const grupoAno = grupos.find((g) => g.dataset.grupo === "ano");
-  if (grupoAno) {
+  if (grupoAno && !barraFiltros.hasAttribute("data-abrir-em-tudo")) {
     const grupoMes = grupos.find((g) => g.dataset.grupo === "mes");
     const anoAtual = String(Math.max(...botoesDe(grupoAno).map((b) => Number(b.dataset.valor)).filter(Boolean)));
     // os meses de um ano vêm em ordem de calendário: o último do ano é o mais recente

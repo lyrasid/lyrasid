@@ -31,7 +31,18 @@
     { "nome": "trapézio" },
     { "nome": "perna de pau" }
   ],
-  "trabalhos": [
-    { "nome": "voluntário" }
+  "trajetoria": [
+    { "nome": "formação", "area": "estudos" },
+    { "nome": "estágios e projetos", "area": "estudos" },
+    { "nome": "bolsas", "area": "estudos" },
+    { "nome": "artigos", "area": "estudos" },
+    { "nome": "cursos e encontros", "area": "estudos" },
+    { "nome": "prêmios", "area": "estudos" },
+    { "nome": "empregos", "area": "trabalho" },
+    { "nome": "freelas", "area": "trabalho" },
+    { "nome": "coberturas", "area": "trabalho" },
+    { "nome": "oficinas que dei", "area": "trabalho" },
+    { "nome": "atuação em eventos", "area": "trabalho" },
+    { "nome": "voluntariado", "area": "trabalho" }
   ]
 }
