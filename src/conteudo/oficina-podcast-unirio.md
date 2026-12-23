@@ -7,6 +7,8 @@ links: []
 blocos:
   - type: texto
     texto: |-
+      **Oficina que dei**
+
       Oficina na Semana de Biologia da UNIRIO.
     ao_lado: false
 ordem: 100

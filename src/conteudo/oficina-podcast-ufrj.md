@@ -9,6 +9,8 @@ links:
 blocos:
   - type: texto
     texto: |-
+      **Oficina que dei**
+
       Oficina no Centro de Tecnologia da UFRJ.
     ao_lado: false
 ordem: 100

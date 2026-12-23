@@ -7,6 +7,8 @@ links: []
 blocos:
   - type: texto
     texto: |-
+      **Atuação em evento**
+
       Participei como membro da mesa redonda **"O poder da ludicidade na educação e divulgação científica"**, na 2ª edição do evento "Divulgação Científica, Educação em Saúde e Jogos de Tabuleiro", do Instituto Oswaldo Cruz, Fiocruz.
 
       A mesa contou com a participação de Marcelo Vasconcelos e mediação de Rafaela Bruno.

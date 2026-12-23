@@ -11,6 +11,8 @@ links:
 blocos:
   - type: texto
     texto: |-
+      **Cobertura**
+
       - 2019: cobertura do evento na Praça Mauá, no Rio de Janeiro.
       - 2021: divulgação e cobertura da edição online.
     ao_lado: false

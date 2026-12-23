@@ -9,6 +9,8 @@ links:
 blocos:
   - type: texto
     texto: |-
+      **Cobertura**
+
       Participei da cobertura do evento "V Encontro Anual da Rede CpE", no Museu do Amanhã, sob coordenação da jornalista Vanessa Brasil.
     ao_lado: false
 ordem: 90

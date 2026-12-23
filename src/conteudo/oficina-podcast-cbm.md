@@ -7,6 +7,8 @@ links: []
 blocos:
   - type: texto
     texto: |-
+      **Oficina que dei**
+
       "Criação de Podcasts: do roteiro ao fone", no XXX Congresso Brasileiro de Microbiologia, em Maceió/AL.
     ao_lado: false
 ordem: 100

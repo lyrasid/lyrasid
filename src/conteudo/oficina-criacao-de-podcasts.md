@@ -7,6 +7,8 @@ links: []
 blocos:
   - type: texto
     texto: |-
+      **Oficina que dei**
+
       Oficina de criação de podcasts.
     ao_lado: false
 ordem: 100

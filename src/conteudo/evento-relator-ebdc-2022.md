@@ -9,6 +9,8 @@ links:
 blocos:
   - type: texto
     texto: |-
+      **Atuação em evento**
+
       Relator do GT "Como buscar financiamento para projetos de divulgação de ciência e profissionalizar a carreira?", com Lucas Andrade (Alô, Ciência?) e mediação de Luiz Bento (CECIERJ).
     ao_lado: false
 ordem: 110
