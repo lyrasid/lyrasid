@@ -4,7 +4,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.13 · 23.12.2026
 
-- **Trabalhos vira Trajetória** (`/trajetoria/`, e o endereço antigo leva até ela), agora com estudos também. Os filtros ganham dois níveis: a área (estudos ou trabalho) em cima e, abaixo, só os tipos daquela área. Os tipos e a área de cada um se editam no painel, em "Sobre mim e redes → Tipos dos filtros". A página abre em "tudo" em vez do ano mais recente, opção nova "Abrir com todos os anos" em "Páginas do menu".
+- **Trabalhos vira Trajetória** (`/trajetoria/`, e o endereço antigo leva até ela), agora com estudos também. Os filtros ganham dois níveis: a área (estudos ou trabalho) em cima e, abaixo, só os tipos daquela área. Os tipos e a área de cada um se editam no painel, em "Sobre mim e redes → Tipos dos filtros". A página abre em "tudo" em vez do ano mais recente, opção nova "Abrir com todos os anos" em "Páginas do menu". O período de cada item aparece ao lado do título.
 - **Filtro de trabalho voluntário em Trabalhos:** um botão "voluntário" mostra só os projetos feitos como voluntariado. O tipo de cada trabalho se escolhe no painel, e novos tipos se criam em "Sobre mim e redes → Tipos dos filtros".
 
 ## Versão 0.12 · 19.12.2026

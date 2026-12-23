@@ -185,6 +185,9 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: ">"; width: 1rem; font-family: "Schoolbell", cursive; font-size: 1.1rem; }
 details[open] > summary::before { content: "–"; }
 summary h2 { margin: .3rem 0; font-size: clamp(1.2rem, 2.1vw, 1.4rem); }
+/* período ao lado do título (trajetória) */
+summary .periodo { flex: none; font-family: var(--f-sis); font-size: 1.05rem; color: var(--tinta-2); }
+summary:has(.periodo)::before { flex: none; }
 
 .item { padding: 0 0 2.5rem 1.6rem; }
 .texto { max-width: 44rem; }

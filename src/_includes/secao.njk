@@ -52,7 +52,7 @@ layout: base.njk
   data-f-categoria="{{ item | campoDoItem('categoria') }}"
   data-f-area="{{ item | areaDoItem(listaCategorias) }}"
   data-f-estado="{% if d.viva == false %}no céu das plantas{% else %}vivas{% endif %}">
-  <summary><h2 data-arquivo="{{ item.inputPath | arquivo }}" data-campo="title" data-editar="linha" data-rotulo="Subtítulo">{{ d.title }}</h2></summary>
+  <summary><h2 data-arquivo="{{ item.inputPath | arquivo }}" data-campo="title" data-editar="linha" data-rotulo="Subtítulo">{{ d.title }}</h2>{% if areas.length and d.ano %}<span class="periodo">{{ d.ano }}</span>{% endif %}</summary>
   <div class="item">
     {% if d.links %}
     <p class="links">{% for l in d.links %}<a href="{{ l.url | urlSegura }}" target="_blank" rel="noopener">{{ l.texto or l.url }} ↗</a>{% endfor %}</p>
