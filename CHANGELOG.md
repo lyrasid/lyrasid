@@ -2,6 +2,10 @@
 
 O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no funcionamento e na aparência; textos, fotos e itens da estante editados pelo painel ficam de fora (estão no [histórico de commits](https://github.com/lyrasid/lyrasid/commits/main)).
 
+## Versão 0.13 · 23.12.2026
+
+- **Filtro de trabalho voluntário em Trabalhos:** um botão "voluntário" mostra só os projetos feitos como voluntariado. O tipo de cada trabalho se escolhe no painel, e novos tipos se criam em "Sobre mim e redes → Tipos dos filtros".
+
 ## Versão 0.12 · 19.12.2026
 
 - **Página inicial mais enxuta:** Hábitos, Vida em semanas e a roleta entram junto das pastas, na seção "Abra uma pasta e explore"; a seção "Atalhos" deixou de existir.

@@ -29,7 +29,7 @@ Site pessoal com cara de caderno: fundo de papel (texturas de fotos reais de pap
 - Regras de cada pasta nos *.11tydata.js; o resto em eleventy.config.js.
 
 ## Páginas
-Divulgação científica (filtro por tipo e ano), Textos, Fotografias, Desenhos & Pinturas, Plantas, Receitas (filtro por tipo e versão para impressão), Esportes (filtro por esporte), Estante, Outros hobbys, Trabalhos, Now, Hábitos, Vida em semanas, Jogos da Steam, Mudanças (/mudancas/) e Secreto (/secreto/).
+Divulgação científica (filtro por tipo e ano), Textos, Fotografias, Desenhos & Pinturas, Plantas, Receitas (filtro por tipo e versão para impressão), Esportes (filtro por esporte), Estante, Outros hobbys, Trabalhos (filtro por tipo, como voluntário, e ano), Now, Hábitos, Vida em semanas, Jogos da Steam, Mudanças (/mudancas/) e Secreto (/secreto/).
 
 ## Páginas especiais
 - /habitos/: tracker mensal com 20 parâmetros em 5 grupos. Cores verde, amarelo, vermelho e cinza, pintura por arraste, gráfico de linha e visão do ano. Os dados ficam em dados/habitos.json, cifrados com AES-GCM (chave por PBKDF2 a partir da senha da página) e gravados pela API do GitHub. Perder a senha perde os dados.
