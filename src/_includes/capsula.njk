@@ -1,0 +1,231 @@
+---
+layout: base.njk
+---
+{#- Cápsula do ano: fotos por mês, jogos, estante, lugares, conquistas, apostas e uma carta lacrada.
+    O conteúdo vem de _data/capsula/ (editável no painel); a prateleira se monta sozinha com os itens da estante.
+    Sem JavaScript, o carrossel ainda rola com o dedo e só o primeiro item de cada escolha aparece. -#}
+{%- set c = capsula %}
+{%- set ano = c.abertura.ano %}
+{%- set meses = c.meses | porChave %}
+{%- set rotulos = { livro: "livro", filme: "filme", serie: "série", jogo: "jogo", musica: "música ou show", podcast: "podcast", internet: "coisa da internet" } %}
+
+{% macro janela(nome, titulo, status) %}
+<section class="janela-fixa"{% if titulo %} aria-label="{{ titulo }}"{% endif %}>
+  <div class="janela-barra"><h2 class="janela-titulo">{{ nome }}</h2><span class="janela-botoes" aria-hidden="true"><span>_</span><span>□</span></span></div>
+  <div class="janela-corpo">{{ caller() }}</div>
+  {% if status %}<div class="janela-status"><span>{{ status }}</span></div>{% endif %}
+</section>
+{% endmacro %}
+{% macro barra(parte) %}<span class="capsula-barra" aria-hidden="true"><i style="width: {{ parte }}%"></i></span>{% endmacro %}
+
+<div class="capsula">
+  <section class="janela-fixa capsula-capa">
+    <div class="janela-barra"><span class="janela-titulo">capsula_{{ ano }}.exe</span><span class="janela-botoes" aria-hidden="true"><span>_</span><span>□</span></span></div>
+    <div class="janela-corpo">
+      {% if c.abertura.capa %}<img class="capsula-foto-capa" src="{{ c.abertura.capa }}" alt="" sizes="(max-width: 768px) 100vw, 1100px" loading="eager" style="object-position: 50% {{ c.abertura.capa_altura | default(50) }}%">{% endif %}
+      <div class="capsula-topo">
+        {% if c.abertura.perfil %}<span class="capsula-perfil"><img src="{{ c.abertura.perfil }}" alt="Foto de {{ site.nome }}" sizes="160px" loading="eager"></span>{% endif %}
+        <div class="capsula-nome">
+          <h1 data-arquivo="{{ page.inputPath | arquivo }}" data-campo="title" data-editar="linha" data-rotulo="Título da página">{{ title }}</h1>
+          {% if c.abertura.frase %}<p>{{ c.abertura.frase }}</p>{% endif %}
+        </div>
+        <div class="capsula-progresso" data-ano="{{ ano }}"><p>SAVE {{ ano }}</p>{{ barra(100) }}</div>
+      </div>
+    </div>
+    <div class="janela-status">{% include "caminho.njk" %}<span>não desligue o console</span></div>
+  </section>
+
+  <div class="capsula-dupla">
+    {% call janela("memory_card.sav", "Meses", meses.length + " meses com fotos") %}
+    <div class="capsula-meses">
+      {%- for m in meses %}
+      <button type="button" data-mes="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+        {% if m.capa %}<img src="{{ m.capa }}" alt="" sizes="200px" style="object-position: 50% {{ m.altura | default(50) }}%">{% endif %}
+        <span>{{ "0" if loop.index < 10 }}{{ loop.index }} {{ m.nome }}</span>
+      </button>
+      {%- endfor %}
+    </div>
+    {% endcall %}
+
+    {% call janela("mes.txt", "Fotos do mês") %}
+    <div class="capsula-carrossel" role="group" aria-roledescription="carrossel" aria-label="Fotos do ano">
+      <div class="capsula-trilho" tabindex="0">
+        {%- for m in meses %}{% set im = loop.index0 %}{% for f in m.fotos %}{% if f.imagem %}
+        <figure data-mes="{{ im }}" data-nome="{{ m.nome }}">
+          <div class="capsula-quadro"><img src="{{ f.imagem }}" alt="{{ f.alt or f.titulo or ('Foto de ' + m.nome + ((', ' + f.data) if f.data else '')) }}" sizes="(max-width: 768px) 90vw, 500px"></div>
+          <figcaption>{% if f.titulo %}<strong>{{ f.titulo }}</strong>{% endif %}<span>{{ f.data }}{% if f.data and f.legenda %} · {% endif %}{{ f.legenda }}</span></figcaption>
+        </figure>
+        {%- endif %}{% endfor %}{% endfor %}
+      </div>
+      <button type="button" class="capsula-seta" data-passo="-1" aria-label="Foto anterior">◀</button>
+      <button type="button" class="capsula-seta" data-passo="1" aria-label="Próxima foto">▶</button>
+      <p class="capsula-posicao" aria-live="polite"></p>
+    </div>
+    {% endcall %}
+  </div>
+
+  <div class="capsula-dupla capsula-soltas">
+    {% call janela("replay_steam.exe", "Replay Steam") %}
+    <div class="capsula-numeros">
+      {%- for n in c.steam.numeros %}<p><b>{{ n.numero }}</b><strong>{{ n.nome }}</strong><small>{{ n.nota }}</small></p>{% endfor %}
+    </div>
+    <ol class="capsula-jogos">
+      {%- for j in c.steam.jogos %}<li><p><strong>{{ j.nome }}</strong><span>{{ j.porcentagem }}% · {{ j.sessoes }} sessões</span></p>{{ barra(j.porcentagem) }}</li>{% endfor %}
+    </ol>
+    {%- set maior = c.steam.meses | maiorPorcentagem %}
+    <div class="capsula-grafico" data-escolha>
+      <h3>{{ c.steam.titulo }}</h3>
+      <p>% do tempo de jogo do ano. Clique num mês para ver como foi.</p>
+      <div class="capsula-barras" role="group" aria-label="Tempo de jogo por mês">
+        {%- for m in c.steam.meses %}
+        <button type="button" data-item="{{ loop.index0 }}" aria-pressed="{{ 'true' if m.porcentagem == maior else 'false' }}" aria-label="{{ m.nome }}, {{ m.porcentagem }}% do ano"><span>{{ m.porcentagem }}</span><i style="height: {{ (m.porcentagem / maior * 120) | round }}px"></i><b>{{ m.nome | first | upper }}</b></button>
+        {%- endfor %}
+      </div>
+      <div class="capsula-detalhe" aria-live="polite">
+        {%- for m in c.steam.meses %}
+        <div data-painel="{{ loop.index0 }}"{% if m.porcentagem != maior %} hidden{% endif %}>
+          <p class="capsula-linha"><strong>{{ m.nome | capitalize }}</strong><span>{{ m.porcentagem }}% do ano{% if m.resumo %} · {{ m.resumo }}{% endif %}</span></p>
+          <p>{{ m.texto }}</p>
+          <ul>{% for j in m.jogos %}<li><span>{{ j.nome }}</span><span>{{ j.parte }}</span></li>{% endfor %}</ul>
+        </div>
+        {%- endfor %}
+      </div>
+      {% if c.steam.nota %}<small>{{ c.steam.nota }}</small>{% endif %}
+    </div>
+    {% endcall %}
+
+    <div class="capsula-coluna">
+      {% if c.abertura.atalhos.length %}
+      {% call janela("atalhos") %}
+      <div class="capsula-atalhos">
+        {%- for a in c.abertura.atalhos %}
+        <a class="atalho" href="{{ a.link | urlSegura }}"{% if "lyrasid.github.io" not in a.link %} target="_blank" rel="noopener"{% endif %}>
+          <span class="atalho-icone"><img src="/midia/icones/{{ a.icone or 'dado' }}.svg" alt="" width="64" height="64"></span>
+          <span>{{ a.nome }}</span>
+          <small>{{ a.arquivo }}</small>
+        </a>
+        {%- endfor %}
+      </div>
+      {% endcall %}
+      {% endif %}
+      {%- set playlist = c.abertura.playlist | spotifyId %}
+      {% if playlist %}
+      {% call janela("trilha.exe", "Trilha do ano") %}
+      <iframe class="capsula-trilha" src="https://open.spotify.com/embed/playlist/{{ playlist }}" title="Playlist do ano no Spotify" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      {% endcall %}
+      {% endif %}
+    </div>
+  </div>
+
+  {%- set doAno = collections.estante | doAno(ano) %}
+  {% if doAno.length %}
+  <section class="capsula-estante" data-escolha>
+    <h2>As prateleiras de {{ ano }}</h2>
+    <div class="capsula-movel">
+      <div class="capsula-prateleiras">
+        {%- for linha in doAno | prateleiras %}
+        <div class="capsula-prateleira"><div>
+          {%- for g in linha.grupos %}
+          <div class="capsula-grupo">
+            <div>
+              {%- for l in g.itens %}
+              <button type="button" data-item="{{ l.item.fileSlug }}" aria-pressed="{{ 'true' if l.primeiro else 'false' }}" aria-label="{{ l.item.data.title }}" style="--altura: {{ l.altura }}px; --cor: {{ l.cor }}"><span>{{ l.item.data.title }}</span><b aria-hidden="true">{{ l.item.data.nota or "–" }}</b></button>
+              {%- endfor %}
+            </div>
+            <span>{{ g.nome }}</span>
+          </div>
+          {%- endfor %}
+          <div class="capsula-enfeites" aria-hidden="true">{% if loop.first %}<img class="adesivo-solto" src="/midia/adesivos/gato.svg" alt="" width="88"><img src="/midia/icones/ampulheta.svg" alt="" width="66">{% else %}<img class="adesivo-solto" src="/midia/adesivos/frasco.svg" alt="" width="54">{% endif %}</div>
+        </div></div>
+        {%- endfor %}
+      </div>
+      {% call janela("ficha.txt", "Ficha do item") %}
+      <div class="capsula-ficha" aria-live="polite">
+        {%- for linha in doAno | prateleiras %}{% for g in linha.grupos %}{% for l in g.itens %}{% set d = l.item.data %}
+        <div data-painel="{{ l.item.fileSlug }}"{% if not l.primeiro %} hidden{% endif %}>
+          <p class="capsula-tipo">{{ rotulos[d.tipo] or d.tipo }}{% if d.autor %} · {{ d.autor }}{% endif %}</p>
+          <h3>{{ d.title }}</h3>
+          {% if d.nota %}<p class="capsula-nota" aria-label="Nota {{ d.nota }} de 5">{{ d.nota | estrelas }}</p>{% else %}<p class="capsula-tipo">ainda sem nota</p>{% endif %}
+          <p class="capsula-quando">{% if d.inicio and d.data and (d.inicio | dataIso) != (d.data | dataIso) %}de {{ d.inicio | dataBr }} a {{ d.data | dataBr }}{% elif d.data %}{{ d.data | dataBr }}{% elif d.inicio %}desde {{ d.inicio | dataBr }}{% endif %}</p>
+          {% if d.comentario %}<div class="texto">{{ d.comentario | md | safe }}</div>{% endif %}
+        </div>
+        {%- endfor %}{% endfor %}{% endfor %}
+        <p><a href="/estante/">Abrir a estante →</a></p>
+      </div>
+      {% endcall %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="capsula-dupla capsula-soltas">
+    {% set lugares = c.lugares.lugares %}
+    {% macro alfinete(l, i) %}<button type="button" class="capsula-alfinete rotulo-{{ l.rotulo or 'direita' }}" data-item="{{ i }}" aria-label="{{ l.nome }}" aria-pressed="{{ 'true' if i == 0 else 'false' }}" style="left: {{ l.x }}%; top: {{ l.y }}%"><svg aria-hidden="true" width="27" height="33" viewBox="0 0 9 11" shape-rendering="crispEdges"><path fill="#2b1d16" d="M2 0h5v1h1v1h1v4H8v1H7v2H6v2H3V9H2V7H1V6H0V2h1V1h1z"/><path fill="currentColor" d="M2 1h5v1h1v4H7v1H6v2H5v1H4V9H3V7H2V6H1V2h1z"/><path fill="#faf8f3" d="M3 3h3v2H3z"/></svg><span>{{ l.nome }}</span></button>{% endmacro %}
+    {% if lugares.length %}
+    {% call janela("mapa_" + ano + ".exe", "Lugares do ano", lugares.length + (" lugar" if lugares.length == 1 else " lugares") + " em " + ano) %}
+    <div class="capsula-lugares" data-escolha>
+      <div class="capsula-mapa">
+        {% include "capsula-mapa-geral.svg" %}
+        <svg class="capsula-ligacao" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M63.7 45.6h4.4v5h-4.4zM65.9 50.6V60" fill="none" stroke="#2b1d16" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        {%- for l in lugares %}{% if l.mapa != "litoral" %}{{ alfinete(l, loop.index0) }}{% endif %}{% endfor %}
+        <div class="capsula-recorte">
+          <p>litoral norte</p>
+          <div>{% include "capsula-mapa-litoral.svg" %}{%- for l in lugares %}{% if l.mapa == "litoral" %}{{ alfinete(l, loop.index0) }}{% endif %}{% endfor %}</div>
+        </div>
+      </div>
+      <div class="capsula-opcoes">
+        {%- for l in lugares %}<button type="button" data-item="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ l.nome }}</button>{% endfor %}
+      </div>
+      <div class="capsula-lugar" aria-live="polite">
+        {%- for l in lugares %}
+        <div data-painel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}><p class="capsula-tipo">{{ l.quando }}</p><h3>{{ l.nome }}</h3><p class="capsula-texto">{{ l.texto }}</p></div>
+        {%- endfor %}
+      </div>
+    </div>
+    {% endcall %}
+    {% endif %}
+
+    {%- set conquistas = c.conquistas.conquistas %}
+    {%- set feitas = conquistas | contarFeitas %}
+    {% if conquistas.length %}
+    {% call janela("conquistas_do_ano.txt", "Conquistas do ano", feitas + " de " + conquistas.length + " desbloqueadas") %}
+    {{ barra((feitas / conquistas.length * 100) | round) }}
+    <ul class="capsula-conquistas">
+      {%- for q in conquistas %}
+      <li{% if not q.feita %} class="fechada"{% endif %}><svg aria-hidden="true" width="30" height="30" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#2b1d16" d="M2 0h6v1h2v4H8v1H6v2h2v2H2V8h2V6H2V5H0V1h2z"/><path fill="currentColor" d="M3 1h4v4H3zM1 2h1v2H1zM8 2h1v2H8z"/></svg><span>{{ q.titulo }}</span><small>{{ q.quando }}</small></li>
+      {%- endfor %}
+    </ul>
+    {% endcall %}
+    {% endif %}
+  </div>
+
+  <div class="capsula-dupla capsula-papeis">
+    <section class="capsula-folha capsula-apostas">
+      <h2>{{ c.apostas.titulo }}</h2>
+      {%- set placar = c.apostas.apostas | placar %}
+      {% if placar.total %}
+      <ol>
+        {%- for a in c.apostas.apostas %}{% if a.texto %}
+        <li class="{{ a.resultado or 'aberta' }}"><b aria-hidden="true">{% if a.resultado == "acertei" %}✓{% elif a.resultado == "errei" %}×{% endif %}</b><span>{{ a.texto }}</span><small>{% if a.resultado == "acertei" or a.resultado == "errei" %}{{ a.resultado }}{% endif %}</small></li>
+        {%- endif %}{% endfor %}
+      </ol>
+      <p class="capsula-placar">certas: {{ placar.acertei }} · erradas: {{ placar.errei }} · em aberto: {{ placar.aberta }}</p>
+      {% else %}<p>Em breve.</p>{% endif %}
+    </section>
+
+    {#- a carta só entra no HTML depois da data: antes disso, nem no código da página ela aparece -#}
+    {%- set k = c.carta %}
+    {% if k.texto and (k.abrir_em | jaPassou) %}
+    <section class="capsula-folha capsula-aberta" aria-label="{{ k.para }}"><div class="texto">{{ k.texto | md | safe }}</div><p class="capsula-assina">{{ k.assinatura }}</p></section>
+    {% else %}
+    <section class="capsula-carta" data-abrir="{{ k.abrir_em | dataIso }}" aria-label="{{ k.para }}">
+      <div class="capsula-envelope">
+        <svg aria-hidden="true" viewBox="0 0 500 330" preserveAspectRatio="none"><path d="M0 330l190-170M500 330L310 160" fill="none" stroke="#8a6238" stroke-width="2"/><path d="M0 0l250 168L500 0" fill="#c4965f" stroke="#2b1d16" stroke-width="2"/></svg>
+        <button type="button" aria-label="Tentar abrir a carta">{{ k.selo }}</button>
+        <p><strong>{{ k.para }}</strong><span>abrir em {{ k.abrir_em | dataBr }}</span></p>
+      </div>
+      <p class="capsula-aviso" aria-live="polite">Lacrada. Clique no selo para tentar abrir.</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+<script src="/assets/capsula.js?v={{ "/assets/capsula.js" | versao }}" type="module"></script>

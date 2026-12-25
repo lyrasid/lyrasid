@@ -1,0 +1,64 @@
+{
+  "conquistas": [
+    {
+      "titulo": "Começar o ukulele",
+      "quando": "02.03",
+      "feita": true
+    },
+    {
+      "titulo": "Duas colheitas de amora",
+      "quando": "08.03 e 14.09",
+      "feita": true
+    },
+    {
+      "titulo": "13 dias seguidos na Steam",
+      "quando": "16.06",
+      "feita": true
+    },
+    {
+      "titulo": "1º Pint of Science de Barretos",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Avaliar pôsteres no 4º EBDC",
+      "quando": "setembro",
+      "feita": true
+    },
+    {
+      "titulo": "Ilustrar um verbete da Wikipédia",
+      "quando": "setembro",
+      "feita": true
+    },
+    {
+      "titulo": "Pôr este site no ar",
+      "quando": "13.09",
+      "feita": true
+    },
+    {
+      "titulo": "Quatro notas 5 na estante",
+      "quando": "02.11",
+      "feita": true
+    },
+    {
+      "titulo": "Dez anos de amizade em Ilhabela",
+      "quando": "21.11",
+      "feita": true
+    },
+    {
+      "titulo": "Entrar num clube do livro",
+      "quando": "24.11",
+      "feita": true
+    },
+    {
+      "titulo": "conquista secreta",
+      "quando": "??.??",
+      "feita": false
+    },
+    {
+      "titulo": "conquista secreta",
+      "quando": "??.??",
+      "feita": false
+    }
+  ]
+}

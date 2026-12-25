@@ -278,6 +278,44 @@ export default function (eleventyConfig) {
     return { verbo: andamento ? agora : passado, titulo: item.data.title, url: naEstante.url + "#" + item.fileSlug };
   });
 
+  // ---------- cápsula do ano (_data/capsula/) ----------
+  // os meses são arquivos 01-janeiro.json, 02-fevereiro.json...: a ordem é a do nome
+  eleventyConfig.addFilter("porChave", (objeto) => Object.keys(objeto ?? {}).sort().map((chave) => objeto[chave]));
+  eleventyConfig.addFilter("maiorPorcentagem", (lista) => Math.max(1, ...(lista || []).map((m) => m.porcentagem || 0)));
+  eleventyConfig.addFilter("contarFeitas", (lista) => (lista || []).filter((c) => c.feita).length);
+  eleventyConfig.addFilter("placar", (lista) => {
+    const apostas = (lista || []).filter((a) => a.texto);
+    const quantas = (r) => apostas.filter((a) => a.resultado === r).length;
+    const acertei = quantas("acertei"), errei = quantas("errei");
+    return { total: apostas.length, acertei, errei, aberta: apostas.length - acertei - errei };
+  });
+  eleventyConfig.addFilter("jaPassou", (valor) => dataValida(valor) !== null && dataValida(valor) <= new Date());
+  eleventyConfig.addFilter("spotifyId", (link) => String(link ?? "").match(/playlist\/(\w+)/)?.[1] ?? "");
+  // itens da estante que passaram por aquele ano, na ordem em que foram começados
+  eleventyConfig.addFilter("doAno", (estante, ano) => {
+    const quando = (i) => +(dataValida(i.data.inicio) || dataValida(i.data.data) || 0);
+    return estante.filter((i) => periodoCompleto(i).some((m) => m.ano === String(ano))).sort((a, b) => quando(a) - quando(b));
+  });
+  // duas prateleiras, um grupo por tipo; a lombada acompanha o tamanho do título
+  const LOMBADAS = ["#2a7590", "#6e2437", "#243b53", "#7a2f1d", "#4f5a2b", "#8a5a00", "#1f5a54", "#4a3a78"];
+  const TIPOS = [
+    [["livro", "livros"], ["filme", "filmes"], ["musica", "músicas"], ["podcast", "podcasts"], ["internet", "internet"]],
+    [["serie", "séries"], ["jogo", "jogos"]],
+  ];
+  eleventyConfig.addFilter("prateleiras", (itens) => {
+    let n = 0;
+    return TIPOS.map((tipos) => ({
+      grupos: tipos
+        .map(([tipo, nome]) => ({
+          nome,
+          itens: itens
+            .filter((i) => i.data.tipo === tipo)
+            .map((item) => ({ item, primeiro: n === 0, cor: LOMBADAS[n++ % LOMBADAS.length], altura: Math.min(236, Math.max(166, 62 + item.data.title.length * 9)) })),
+        }))
+        .filter((g) => g.itens.length),
+    })).filter((p) => p.grupos.length);
+  });
+
   // Busca só por título e página: um JSON pequeno embutido, sem biblioteca.
   eleventyConfig.addFilter("indiceBusca", (textos, paginas, estante) => {
     const paginaEstante = paginas.find((p) => p.data.tipo === "estante");

@@ -1,0 +1,112 @@
+{
+  "nome": "abril",
+  "capa": "/midia/capsula-2026/04-abril-10.webp",
+  "altura": 35,
+  "fotos": [
+    {
+      "imagem": "/midia/capsula-2026/04-abril-01.webp",
+      "data": "01.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-02.webp",
+      "data": "05.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-03.webp",
+      "data": "14.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-04.webp",
+      "data": "14.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-05.webp",
+      "data": "15.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-06.webp",
+      "data": "16.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-07.webp",
+      "data": "19.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-08.webp",
+      "data": "19.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-09.webp",
+      "data": "19.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-10.webp",
+      "data": "20.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-11.webp",
+      "data": "21.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-12.webp",
+      "data": "22.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-13.webp",
+      "data": "29.04",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-14.webp",
+      "data": "",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/04-abril-15.webp",
+      "data": "",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 
 O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no funcionamento e na aparência; textos, fotos e itens da estante editados pelo painel ficam de fora (estão no [histórico de commits](https://github.com/lyrasid/lyrasid/commits/main)).
 
+## Versão 0.14 · 25.12.2026
+
+- **Página nova: Cápsula de 2026** (`/capsula-2026/`), o ano guardado num memory card: carrossel de fotos por mês, Replay da Steam com gráfico clicável, trilha, prateleiras montadas com a Estante, mapa dos lugares, conquistas, apostas para 2027 e uma carta lacrada. Tudo se edita no painel, em "Cápsula 2026: fotos" e "Cápsula 2026: textos".
+
 ## Versão 0.13 · 23.12.2026
 
 - **Trabalhos vira Trajetória** (`/trajetoria/`, e o endereço antigo leva até ela), agora com estudos também. Os filtros ganham dois níveis: a área (estudos ou trabalho) em cima e, abaixo, só os tipos daquela área. Os tipos e a área de cada um se editam no painel, em "Sobre mim e redes → Tipos dos filtros". A página abre em "tudo" em vez do ano mais recente, opção nova "Abrir com todos os anos" em "Páginas do menu". O período de cada item aparece ao lado do título.

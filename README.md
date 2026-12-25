@@ -35,7 +35,7 @@ Edições de conteúdo (textos, fotos, itens da estante) não entram: o históri
 
 | Pasta | O que tem |
 |---|---|
-| `src/paginas/` | As páginas do menu. O `tipo` no frontmatter escolhe o modelo: seção (padrão), `galeria`, `estante` ou `pastas`. |
+| `src/paginas/` | As páginas do menu. O `tipo` no frontmatter escolhe o modelo: seção (padrão), `galeria`, `estante`, `pastas`, `habitos`, `semanas`, `jogos` ou `capsula`. |
 | `src/conteudo/` | Os textos. Cada um pertence a uma página; em galerias vira página própria. |
 | `src/estante/` | Livros, filmes, séries e jogos, com nota. |
 | `src/now/` | Postagens da página Now (`/now/`), uma por arquivo, com data e texto. A mais recente fica em `/now/`; as outras, em `/now/antes/`. |
@@ -59,4 +59,5 @@ As regras de cada pasta (endereço, modelo, ordem) ficam nos `*.11tydata.js` del
 - **`/habitos/`** lê e grava `dados/habitos.json` direto pela API do GitHub, cifrado com a senha da página (AES-GCM; chave por PBKDF2). Esquecer a senha perde os dados. Commits só em `dados/` não republicam o site.
 - **`/semanas/`** monta a grade no navegador (a semana atual depende do dia da visita, não do dia da publicação). Dados em `src/_data/semanas.json` (nascimento, acontecimentos, períodos) e `src/_data/mundo.json` (base de acontecimentos do mundo e do Brasil), os dois editáveis no painel.
 - **`/jogos/`** lista a biblioteca da Steam com filtros, busca, ordenação, paginação e uma roleta de sorteio, tudo montado no navegador (`src/assets/jogos.js`). Os dados vêm de `src/_data/jogos.csv` (colunas separadas por `;`, lidas por `src/_data/jogos.js`; a coluna `fonte` diz de onde veio cada duração); não há edição pelo painel, então para atualizar a lista é só editar o CSV.
+- **`/capsula-2026/`** junta os JSONs de `src/_data/capsula/` (editáveis no painel, em "Cápsula 2026") com os itens da estante que passaram pelo ano, que viram as lombadas das prateleiras. O texto da carta só vai para a página depois da data de abertura, mas fica legível aqui no repositório, que é público.
 - **`/papeis/`** são páginas de teste dos fundos, fora do menu. Dá para apagar depois de escolher.

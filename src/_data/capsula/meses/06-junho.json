@@ -1,0 +1,91 @@
+{
+  "nome": "junho",
+  "capa": "/midia/capsula-2026/06-junho-02.webp",
+  "altura": 42,
+  "fotos": [
+    {
+      "imagem": "/midia/capsula-2026/06-junho-01.webp",
+      "data": "03.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-02.webp",
+      "data": "05.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-03.webp",
+      "data": "10.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-04.webp",
+      "data": "21.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-05.webp",
+      "data": "23.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-06.webp",
+      "data": "24.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-07.webp",
+      "data": "27.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-08.webp",
+      "data": "27.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-09.webp",
+      "data": "30.06",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-10.webp",
+      "data": "",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-11.webp",
+      "data": "",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/06-junho-12.webp",
+      "data": "",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    }
+  ]
+}
