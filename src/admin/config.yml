@@ -474,6 +474,7 @@ collections:
           - { label: Quadriculado, value: quadriculado }
           - { label: Pautado (com margem), value: pautado }
           - { label: Liso (sem linhas), value: liso }
+      - { name: icone, label: Ícone na página inicial, widget: image, required: false, hint: "Imagem quadrada que aparece no lugar da pasta. Vazio, aparece a pasta." }
       - { name: intro, label: Texto de abertura, widget: markdown, required: false }
       - { name: abrir_em_tudo, label: Abrir com todos os anos, widget: boolean, default: false, required: false, hint: "Desligado, a página abre no ano mais recente. Ligado, abre em \"tudo\" (bom para a Trajetória)." }
       - { name: mais_recentes_primeiro, label: Mais recentes primeiro, widget: boolean, default: false, required: false, hint: "Ligado, os itens seguem o ano, do mais novo para o mais antigo, e o campo Ordem só desempata. Vale para páginas do tipo seção." }

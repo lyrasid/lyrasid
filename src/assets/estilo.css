@@ -953,6 +953,8 @@ main > .post-it { max-width: 36rem; margin-bottom: 2.5rem; rotate: -.6deg; }
 
 .inicio-pastas { margin: 0; gap: 1.25rem .5rem; }
 .inicio-pastas .pasta { text-decoration: none; rotate: none; }
+/* ícone próprio no lugar da pasta: em px para cada quadradinho de um desenho 24x24 sair inteiro */
+.inicio-pastas .pasta-icone { width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; }
 .inicio-pastas .pasta span { max-width: 100%; overflow-wrap: break-word; }
 .inicio-pastas .pasta small { margin-top: -.2rem; font-family: var(--f-sis); font-size: .95rem; line-height: 1; color: var(--tinta-2); }
 
@@ -1022,6 +1024,7 @@ h1 + .caminho { margin-top: -1rem; }
 @media (max-width: 768px) {
   .inicio { gap: 2.25rem; }
   .inicio-pastas { gap: 1rem 0; }
+  .inicio-pastas .pasta-icone { width: 48px; height: 48px; margin-top: 7px; }
   .inicio-pastas :is(.pasta, .atalho) { width: 5.4rem; padding-inline: 0; }
   .novidades li { grid-template-columns: minmax(0, 1fr) auto; }
   .novidades li a { grid-column: 1 / -1; grid-row: 2; }

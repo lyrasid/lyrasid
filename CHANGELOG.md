@@ -4,6 +4,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.14 · 25.12.2026
 
+- **Divulgação científica com ícone próprio:** na página inicial, a logo d'A Ciência Explica em pixel entra no lugar da pasta. Qualquer página que aparece como pasta pode ter o seu, na opção nova "Ícone na página inicial", em "Páginas do menu".
 - **Página nova: Cápsula de 2026** (`/capsula-2026/`), o ano guardado num memory card: carrossel de fotos por mês, Replay da Steam com gráfico clicável, trilha, prateleiras montadas com a Estante, mapa dos lugares, conquistas, apostas para 2027 e uma carta lacrada. Tudo se edita no painel, em "Cápsula 2026: fotos" e "Cápsula 2026: textos".
 
 ## Versão 0.13 · 23.12.2026
