@@ -155,7 +155,8 @@ export default function (eleventyConfig) {
   const texto = (item, campo) => String(item.data[campo] ?? "").trim();
 
   // Um livro ou uma série ocupam vários meses: o período vai de "comecei" a "terminei".
-  // Faltando um dos dois, vale só o outro; invertidos, a ordem se corrige sozinha.
+  // Livro, série ou jogo começado e sem fim está em andamento: vai até hoje (o dia da publicação).
+  // Nos outros casos, faltando um dos dois, vale só o outro; invertidos, a ordem se corrige sozinha.
   // Mês inteiro dentro de uma pausa fica de fora; mês com algum dia ativo continua contando.
   const periodo = (item) => {
     const pausas = (item.data.pausas || [])
@@ -169,8 +170,12 @@ export default function (eleventyConfig) {
     return periodoCompleto(item).filter((m) => !pausado(m.passo));
   };
   const periodoCompleto = (item) => {
-    const a = dataValida(item.data.inicio) || dataValida(item.data.data);
-    const b = dataValida(item.data.data) || dataValida(item.data.inicio);
+    const inicio = dataValida(item.data.inicio);
+    const fim = dataValida(item.data.data);
+    const hoje = new Date();
+    const emAndamento = ["livro", "serie", "jogo"].includes(item.data.tipo) && inicio && !fim && inicio < hoje;
+    const a = inicio || fim;
+    const b = fim || (emAndamento ? hoje : inicio);
     if (!a) return [];
     const [de, ate] = a <= b ? [a, b] : [b, a];
     const meses = [];

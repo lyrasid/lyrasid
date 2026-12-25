@@ -3,6 +3,7 @@ title: Arc Raiders
 tipo: jogo
 autor: Embark Studios
 ano: '2025'
+nota: 5
 inicio: 2026-10-01
 pausas: []
 de_novo: true

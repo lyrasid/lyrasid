@@ -4,8 +4,8 @@ tipo: jogo
 autor: Andy Sztark
 ano: '2026'
 nota: 4
-inicio: ''
-data: 2026-12-10
+inicio: 2026-12-10
+data: ''
 pausas: []
 de_novo: false
 favorito: false
