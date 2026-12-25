@@ -2,6 +2,7 @@
 title: Marcenaria
 pagina: outros-projetos
 ordem: 3
+icone: /midia/icones/serrote.svg
 links: []
 blocos:
   - type: texto

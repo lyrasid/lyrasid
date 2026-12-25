@@ -2,6 +2,7 @@
 title: Cerâmica
 pagina: outros-projetos
 ordem: 4
+icone: /midia/icones/vaso.svg
 links: []
 blocos:
   - type: texto

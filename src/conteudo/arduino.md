@@ -2,6 +2,7 @@
 title: Arduino
 pagina: outros-projetos
 ordem: 1
+icone: /midia/icones/arduino.svg
 ano: 2024–2026
 links: []
 blocos:
