@@ -1138,7 +1138,7 @@ h1 + .caminho { margin-top: -1rem; }
 .capsula-grupo button b { font-family: var(--f-sis); font-size: 1.05rem; font-weight: 400; line-height: 1; }
 .capsula-grupo button[aria-pressed="true"] { transform: translateY(-14px); box-shadow: 0 14px 0 var(--tinta); }
 .capsula-enfeites { display: flex; flex: 1; align-items: flex-end; justify-content: flex-end; gap: 22px; padding: 0 4px 40px 0; }
-.capsula-enfeites img { height: auto; max-width: none; }
+.capsula-enfeites img { width: 76px; height: auto; max-width: none; }
 .capsula-enfeites .adesivo-solto { filter: drop-shadow(3px 0 0 var(--papel)) drop-shadow(-3px 0 0 var(--papel)) drop-shadow(0 3px 0 var(--papel)) drop-shadow(0 -3px 0 var(--papel)); translate: 0 -4px; }
 .capsula-ficha { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; height: 100%; min-height: 15rem; }
 .capsula-ficha > div:not([hidden]) { display: grid; gap: 8px; }
