@@ -4,7 +4,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.14 · 25.12.2026
 
-- **Divulgação científica com ícone próprio:** na página inicial, a logo d'A Ciência Explica em pixel entra no lugar da pasta. Qualquer página que aparece como pasta pode ter o seu, na opção nova "Ícone na página inicial", em "Páginas do menu".
+- **Pastas com ícone próprio:** a logo d'A Ciência Explica, uma estante, uma câmera, um cavalete, uma espada-de-são-jorge e um celular, todos em pixel, entram no lugar das pastas de Divulgação científica, Estante, Fotografias, Desenhos&Pinturas, Plantas e Apps. O ícone de cada uma se troca no painel, na opção nova "Ícone na página inicial" ("Páginas do menu") ou "Ícone" ("Outros hobbys").
 - **Página nova: Cápsula de 2026** (`/capsula-2026/`), o ano guardado num memory card: carrossel de fotos por mês, Replay da Steam com gráfico clicável, trilha, prateleiras montadas com a Estante, mapa dos lugares, conquistas, apostas para 2027 e uma carta lacrada. Tudo se edita no painel, em "Cápsula 2026: fotos" e "Cápsula 2026: textos".
 
 ## Versão 0.13 · 23.12.2026

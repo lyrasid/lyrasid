@@ -323,6 +323,7 @@ collections:
     fields:
       - { name: title, label: Título, widget: string }
       - { name: pagina, widget: hidden, default: outros-projetos }
+      - { name: icone, label: Ícone, widget: image, required: false, hint: "Imagem quadrada que aparece no lugar da pasta. Vazio, aparece a pasta." }
       - *ano_texto
       - *links
       - *blocos_comuns
