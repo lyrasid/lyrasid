@@ -1,7 +1,7 @@
 ---
 title: Esportes
 ordem: 6
-icone: /midia/icones/quimono.svg
+icone: /midia/icones/parada-de-mao.svg
 papel: quadriculado
 adesivos: []
 ---
