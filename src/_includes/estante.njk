@@ -68,7 +68,8 @@ layout: base.njk
           <p class="nota" aria-label="Nota {{ d.nota | default(0) }} de 5">{{ d.nota | estrelas }}</p>
           {% if d.de_novo %}<p class="de-novo">↻ {{ deNovo[d.tipo] or "de novo" }}</p>{% endif %}
           {#- livro, série e jogo levam tempo: quando há as duas datas, a ficha mostra o período -#}
-          {% if d.inicio and d.data %}<p class="quando">de {{ d.inicio | dataBr }} a {{ d.data | dataBr }}</p>
+          {% if d.inicio and d.data and (d.inicio | dataBr) == (d.data | dataBr) %}<p class="quando">em {{ d.data | dataBr }}</p>
+          {% elif d.inicio and d.data %}<p class="quando">de {{ d.inicio | dataBr }} a {{ d.data | dataBr }}</p>
           {% elif d.data %}<p class="quando">terminei em {{ d.data | dataBr }}</p>
           {% elif d.inicio %}<p class="quando">comecei em {{ d.inicio | dataBr }}</p>{% endif %}
           {% for p in d.pausas %}{% if p.inicio and p.fim %}<p class="quando">pausa de {{ p.inicio | dataBr }} a {{ p.fim | dataBr }}</p>{% endif %}{% endfor %}

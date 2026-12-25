@@ -6,6 +6,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 - **Página nova: Cápsula de 2026** (`/capsula-2026/`), o ano guardado num memory card: carrossel de fotos por mês, Replay da Steam com gráfico clicável, trilha, prateleiras montadas com a Estante, mapa dos lugares, conquistas, apostas para 2027 e uma carta lacrada. Tudo se edita no painel, em "Cápsula 2026: fotos" e "Cápsula 2026: textos".
 - **Estante mostra o que está em andamento em todos os meses:** livro, série ou jogo começado e ainda não terminado aparece em cada mês, do começo até o mês atual, e não só no mês em que começou. Esses itens também passam a vir na frente dos já terminados.
+- **Janelas no celular:** item da estante ou pasta com nome comprido não sai mais da tela (o nome na barra termina em reticências). Na ficha da estante, a capa fica ao lado do título e o comentário usa a largura toda. O que começou e terminou no mesmo dia mostra uma data só.
 
 ## Versão 0.13 · 23.12.2026
 
