@@ -1,0 +1,28 @@
+{
+  "ano": 2026,
+  "frase": "Um save por mês. Escolha um para carregar.",
+  "capa": "/midia/capsula-2026/capa.webp",
+  "capa_altura": 60,
+  "perfil": "/midia/capsula-2026/perfil.webp",
+  "playlist": "https://open.spotify.com/playlist/37i9dQZEVXgDimArFbPYPN",
+  "atalhos": [
+    {
+      "nome": "Wrap Spotify",
+      "arquivo": "wrap.exe",
+      "icone": "musica",
+      "link": "https://open.spotify.com/playlist/37i9dQZEVXgDimArFbPYPN?si=129b65db19d7455a"
+    },
+    {
+      "nome": "Estante de 2026",
+      "arquivo": "estante.exe",
+      "icone": "livros",
+      "link": "https://lyrasid.github.io/lyrasid/estante/"
+    },
+    {
+      "nome": "Replay Steam",
+      "arquivo": "replay.exe",
+      "icone": "dado",
+      "link": "https://store.steampowered.com/replay/76561198049027750/2026"
+    }
+  ]
+}

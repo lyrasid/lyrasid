@@ -1,0 +1,58 @@
+{
+  "lugares": [
+    {
+      "nome": "Barretos",
+      "quando": "o ano todo",
+      "texto": "Onde moro desde maio de 2025. Aqui teve ukulele no CEU das Artes, a 1ª edição do Pint of Science na cidade e duas colheitas de amora.",
+      "mapa": "geral",
+      "x": 39.61,
+      "y": 13.81,
+      "rotulo": "esquerda"
+    },
+    {
+      "nome": "Rio de Janeiro",
+      "quando": "janeiro e fevereiro",
+      "texto": "Janeiro: Ano Novo.\nFevereiro: aniversário de 60 anos da sogra.",
+      "mapa": "geral",
+      "x": 83.2,
+      "y": 39.65,
+      "rotulo": "embaixo"
+    },
+    {
+      "nome": "Ribeirão Preto",
+      "quando": "01.08",
+      "texto": "Festival João Rock.",
+      "mapa": "geral",
+      "x": 45.82,
+      "y": 20.54,
+      "rotulo": "direita"
+    },
+    {
+      "nome": "São Paulo",
+      "quando": "05 a 07.09",
+      "texto": "4º Encontro Brasileiro de Divulgação de Ciência, no Instituto Principia. Avaliei pôsteres e ilustrei o verbete Biopirataria da Wikipédia.",
+      "mapa": "geral",
+      "x": 55.49,
+      "y": 46.68,
+      "rotulo": "esquerda"
+    },
+    {
+      "nome": "Ilhabela",
+      "quando": "21.11",
+      "texto": "Viagem do feriado, para comemorar dez anos de uma amizade.",
+      "mapa": "litoral",
+      "x": 54.29,
+      "y": 74.11,
+      "rotulo": "esquerda"
+    },
+    {
+      "nome": "Ilha da Cocanha",
+      "quando": "22.11",
+      "texto": "Em Caraguatatuba, SP. Segundo dia da viagem do feriado.",
+      "mapa": "litoral",
+      "x": 63.57,
+      "y": 22.73,
+      "rotulo": "esquerda"
+    }
+  ]
+}

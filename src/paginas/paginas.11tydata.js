@@ -6,6 +6,7 @@ const LAYOUTS = {
   habitos: "habitos.njk", // habit tracker: dados cifrados em dados/habitos.json, preenchidos pelo navegador
   semanas: "semanas.njk", // a vida em semanas: dados em _data/semanas.json e _data/mundo.json
   jogos: "jogos.njk", // biblioteca da Steam com roleta de sorteio: dados em _data/jogos.csv
+  capsula: "capsula.njk", // cápsula do ano: dados em _data/capsula/ e prateleira montada com a estante
 };
 
 export default {

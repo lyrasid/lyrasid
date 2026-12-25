@@ -1,0 +1,247 @@
+{
+  "numeros": [
+    {
+      "numero": "14",
+      "nome": "jogos",
+      "nota": "+5 que em 2025"
+    },
+    {
+      "numero": "86",
+      "nome": "conquistas",
+      "nota": "+65 que em 2025"
+    },
+    {
+      "numero": "13",
+      "nome": "dias seguidos",
+      "nota": "03.06 a 16.06"
+    }
+  ],
+  "jogos": [
+    {
+      "nome": "ARC Raiders",
+      "porcentagem": 63,
+      "sessoes": 170
+    },
+    {
+      "nome": "TBH: Task Bar Hero",
+      "porcentagem": 21,
+      "sessoes": 20
+    },
+    {
+      "nome": "Project Zomboid",
+      "porcentagem": 10,
+      "sessoes": 46
+    }
+  ],
+  "titulo": "Meu ano de jogo, mês a mês",
+  "nota": "Dados do Replay Steam, até 14.12.",
+  "meses": [
+    {
+      "nome": "janeiro",
+      "porcentagem": 16,
+      "resumo": "41 sessões · 3 jogos",
+      "texto": "O segundo mês em que mais joguei, quase tudo no ARC Raiders.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "99% do mês"
+        },
+        {
+          "nome": "THE FINALS",
+          "parte": "menos de 1% do mês"
+        },
+        {
+          "nome": "Project Zomboid",
+          "parte": "menos de 1% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "fevereiro",
+      "porcentagem": 5,
+      "resumo": "21 sessões · 2 jogos",
+      "texto": "ARC Raiders de novo, com três sessões de THE FINALS.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "95% do mês"
+        },
+        {
+          "nome": "THE FINALS",
+          "parte": "5% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "março",
+      "porcentagem": 7,
+      "resumo": "25 sessões · 4 jogos",
+      "texto": "ARC Raiders dividiu o mês com o Project Zomboid, e comecei a jogar Age of Empires III.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "55% do mês"
+        },
+        {
+          "nome": "Project Zomboid",
+          "parte": "28% do mês"
+        },
+        {
+          "nome": "Age of Empires III",
+          "parte": "15% do mês"
+        },
+        {
+          "nome": "Portal",
+          "parte": "2% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "abril",
+      "porcentagem": 3,
+      "resumo": "15 sessões · 4 jogos",
+      "texto": "Comecei três jogos: Where Winds Meet, Disco Elysium e Graveyard Keeper.",
+      "jogos": [
+        {
+          "nome": "Where Winds Meet",
+          "parte": "37% do mês"
+        },
+        {
+          "nome": "ARC Raiders",
+          "parte": "29% do mês"
+        },
+        {
+          "nome": "Disco Elysium",
+          "parte": "26% do mês"
+        },
+        {
+          "nome": "Graveyard Keeper",
+          "parte": "9% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "maio",
+      "porcentagem": 10,
+      "resumo": "26 sessões · 1 jogo",
+      "texto": "Só deu ARC Raiders.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "100% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "junho",
+      "porcentagem": 30,
+      "resumo": "33 sessões · 2 jogos",
+      "texto": "O mês em que mais joguei. Comecei a jogar TBH, e foram 13 dias seguidos de jogo, do dia 3 ao 16.",
+      "jogos": [
+        {
+          "nome": "TBH: Task Bar Hero",
+          "parte": "69% do mês"
+        },
+        {
+          "nome": "ARC Raiders",
+          "parte": "31% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "julho",
+      "porcentagem": 12,
+      "resumo": "33 sessões · 7 jogos",
+      "texto": "Voltei para o Project Zomboid e experimentei quatro jogos novos.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "55% do mês"
+        },
+        {
+          "nome": "Project Zomboid",
+          "parte": "37% do mês"
+        },
+        {
+          "nome": "SLUDGE LIFE",
+          "parte": "2% do mês"
+        },
+        {
+          "nome": "e mais 4",
+          "parte": "5% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "agosto",
+      "porcentagem": 4,
+      "resumo": "32 sessões · 2 jogos",
+      "texto": "Mês do Project Zomboid: 28 das 32 sessões.",
+      "jogos": [
+        {
+          "nome": "Project Zomboid",
+          "parte": "78% do mês"
+        },
+        {
+          "nome": "ARC Raiders",
+          "parte": "22% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "setembro",
+      "porcentagem": 0,
+      "resumo": "nenhuma sessão",
+      "texto": "Nenhum jogo na Steam, o único mês em branco do ano.",
+      "jogos": []
+    },
+    {
+      "nome": "outubro",
+      "porcentagem": 5,
+      "resumo": "18 sessões · 3 jogos",
+      "texto": "Voltei para o ARC Raiders depois de um mês parado.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "81% do mês"
+        },
+        {
+          "nome": "Soundpad (demo)",
+          "parte": "19% do mês"
+        },
+        {
+          "nome": "Project Zomboid",
+          "parte": "menos de 1% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "novembro",
+      "porcentagem": 4,
+      "resumo": "13 sessões · 2 jogos",
+      "texto": "ARC Raiders, com uma passada por Stardew Valley.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "95% do mês"
+        },
+        {
+          "nome": "Stardew Valley",
+          "parte": "5% do mês"
+        }
+      ]
+    },
+    {
+      "nome": "dezembro",
+      "porcentagem": 4,
+      "resumo": "8 sessões · 1 jogo",
+      "texto": "Só ARC Raiders, até o dia 14, quando a Steam fechou a conta.",
+      "jogos": [
+        {
+          "nome": "ARC Raiders",
+          "parte": "100% do mês"
+        }
+      ]
+    }
+  ]
+}

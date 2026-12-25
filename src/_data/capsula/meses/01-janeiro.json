@@ -1,0 +1,70 @@
+{
+  "nome": "janeiro",
+  "capa": "/midia/capsula-2026/01-janeiro-02.webp",
+  "altura": 20,
+  "fotos": [
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-01.webp",
+      "data": "01.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-02.webp",
+      "data": "01.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-03.webp",
+      "data": "02.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-04.webp",
+      "data": "06.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-05.webp",
+      "data": "17.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-06.webp",
+      "data": "25.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-07.webp",
+      "data": "29.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-08.webp",
+      "data": "29.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/01-janeiro-09.webp",
+      "data": "31.01",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    }
+  ]
+}

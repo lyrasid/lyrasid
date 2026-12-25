@@ -1,0 +1,98 @@
+{
+  "nome": "março",
+  "capa": "/midia/capsula-2026/03-marco-02.webp",
+  "altura": 35,
+  "fotos": [
+    {
+      "imagem": "/midia/capsula-2026/03-marco-01.webp",
+      "data": "01.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-02.webp",
+      "data": "02.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-03.webp",
+      "data": "04.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-04.webp",
+      "data": "06.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-05.webp",
+      "data": "08.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-06.webp",
+      "data": "08.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-07.webp",
+      "data": "10.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-08.webp",
+      "data": "11.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-09.webp",
+      "data": "24.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-10.webp",
+      "data": "25.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-11.webp",
+      "data": "27.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-12.webp",
+      "data": "27.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    },
+    {
+      "imagem": "/midia/capsula-2026/03-marco-13.webp",
+      "data": "28.03",
+      "titulo": "",
+      "legenda": "",
+      "alt": ""
+    }
+  ]
+}

@@ -462,6 +462,7 @@ collections:
           - { label: "Hábitos (habit tracker com senha)", value: habitos }
           - { label: "Vida em semanas", value: semanas }
           - { label: "Jogos da Steam (lista com filtros e roleta)", value: jogos }
+          - { label: "Cápsula do ano", value: capsula }
         hint: "Página nova precisa de uma coleção própria no painel para receber textos. Peça e eu crio."
       - &papel
         name: papel
@@ -551,6 +552,164 @@ collections:
               - { name: onde, label: Onde, widget: select, options: [{ label: Mundo, value: mundo }, { label: Brasil, value: brasil }] }
               - *titulo_ac
               - *texto_ac
+
+  # A página /capsula-2026/. As prateleiras não ficam aqui: elas se montam com os itens da Estante.
+  - name: capsula-fotos
+    label: "Cápsula 2026: fotos"
+    label_singular: Mês
+    icon: photo_album
+    description: As fotos do carrossel, um arquivo por mês. Abra o mês, clique na foto e escreva título e legenda. Para mudar a ordem, arraste.
+    folder: src/_data/capsula/meses
+    create: false
+    delete: false
+    extension: json
+    format: json
+    identifier_field: nome
+    summary: "{{nome}}"
+    fields:
+      - { name: nome, label: Mês, widget: string }
+      - { name: capa, label: Capa do mês (quadro do memory card), widget: image }
+      - { name: altura, label: Enquadramento da capa (%), widget: number, value_type: int, min: 0, max: 100, default: 50, hint: "Que parte da foto aparece no quadro: 0 = topo, 100 = base." }
+      - name: fotos
+        label: Fotos
+        label_singular: Foto
+        widget: list
+        collapsed: true
+        minimize_collapsed: false
+        summary: "{{fields.data}} {{fields.titulo}}"
+        fields:
+          - { name: imagem, label: Foto, widget: image }
+          - { name: data, label: Data, widget: string, required: false, hint: "Dia e mês, como 14.04. Em branco, não aparece." }
+          - { name: titulo, label: Título, widget: string, required: false }
+          - { name: legenda, label: Legenda, widget: text, required: false }
+          - { name: alt, label: Descrição da imagem (acessibilidade), widget: string, required: false }
+
+  - name: capsula
+    label: "Cápsula 2026: textos"
+    icon: inventory_2
+    description: O resto da página /capsula-2026/. As prateleiras saem sozinhas da Estante, com tudo o que passou por 2026.
+    files:
+      - name: abertura
+        label: Capa, perfil, playlist e atalhos
+        file: src/_data/capsula/abertura.json
+        fields:
+          - { name: ano, label: Ano, widget: number, value_type: int }
+          - { name: frase, label: Frase embaixo do título, widget: string, required: false }
+          - { name: capa, label: Foto de capa, widget: image, required: false }
+          - { name: capa_altura, label: Enquadramento da capa (%), widget: number, value_type: int, min: 0, max: 100, default: 50, hint: "0 = topo da foto, 100 = base." }
+          - { name: perfil, label: Foto de perfil, widget: image, required: false }
+          - { name: playlist, label: Link da playlist do Spotify, widget: string, required: false, hint: "A playlist precisa ser pública para tocar para quem visita." }
+          - name: atalhos
+            label: Atalhos
+            label_singular: Atalho
+            widget: list
+            required: false
+            summary: "{{fields.nome}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: arquivo, label: Nome do arquivo (embaixo), widget: string, required: false, hint: "Ex.: replay.exe" }
+              - { name: icone, label: Ícone, widget: select, default: dado, options: [{ label: Nota musical, value: musica }, { label: Livros, value: livros }, { label: Dado, value: dado }] }
+              - { name: link, label: Link, widget: string }
+      - name: steam
+        label: Replay Steam
+        file: src/_data/capsula/steam.json
+        fields:
+          - name: numeros
+            label: Números do ano
+            label_singular: Número
+            widget: list
+            summary: "{{fields.numero}} {{fields.nome}}"
+            fields:
+              - { name: numero, label: Número, widget: string }
+              - { name: nome, label: O que é, widget: string }
+              - { name: nota, label: Detalhe, widget: string, required: false }
+          - name: jogos
+            label: Mais jogados
+            label_singular: Jogo
+            widget: list
+            summary: "{{fields.nome}}"
+            fields:
+              - { name: nome, label: Jogo, widget: string }
+              - { name: porcentagem, label: "% do tempo", widget: number, value_type: int, min: 0, max: 100 }
+              - { name: sessoes, label: Sessões, widget: number, value_type: int }
+          - { name: titulo, label: Título do gráfico, widget: string }
+          - { name: nota, label: Nota embaixo do gráfico, widget: string, required: false }
+          - name: meses
+            label: Meses do gráfico
+            label_singular: Mês
+            widget: list
+            collapsed: true
+            summary: "{{fields.nome}} · {{fields.porcentagem}}%"
+            fields:
+              - { name: nome, label: Mês, widget: string }
+              - { name: porcentagem, label: "% do ano", widget: number, value_type: int, min: 0, max: 100 }
+              - { name: resumo, label: Resumo, widget: string, required: false }
+              - { name: texto, label: Como foi o mês, widget: text, required: false }
+              - name: jogos
+                label: Jogos do mês
+                label_singular: Jogo
+                widget: list
+                required: false
+                summary: "{{fields.nome}} · {{fields.parte}}"
+                fields:
+                  - { name: nome, label: Jogo, widget: string }
+                  - { name: parte, label: Parte do mês, widget: string, required: false }
+      - name: lugares
+        label: Mapa e lugares
+        file: src/_data/capsula/lugares.json
+        fields:
+          - name: lugares
+            label: Lugares
+            label_singular: Lugar
+            widget: list
+            collapsed: true
+            summary: "{{fields.nome}} · {{fields.quando}}"
+            fields:
+              - { name: nome, label: Nome, widget: string }
+              - { name: quando, label: Quando, widget: string, required: false }
+              - { name: texto, label: Texto, widget: text, required: false }
+              - { name: mapa, label: Em qual mapa, widget: select, default: geral, options: [{ label: Mapa grande, value: geral }, { label: Quadro do litoral norte, value: litoral }] }
+              - { name: x, label: Posição horizontal (%), widget: number, value_type: float, step: 0.01, min: 0, max: 100, default: 50, hint: "0 = esquerda do mapa, 100 = direita." }
+              - { name: y, label: Posição vertical (%), widget: number, value_type: float, step: 0.01, min: 0, max: 100, default: 50, hint: "0 = topo do mapa, 100 = base." }
+              - { name: rotulo, label: Lado do nome, widget: select, default: direita, options: [{ label: Direita, value: direita }, { label: Esquerda, value: esquerda }, { label: Embaixo, value: embaixo }] }
+      - name: conquistas
+        label: Conquistas do ano
+        file: src/_data/capsula/conquistas.json
+        fields:
+          - name: conquistas
+            label: Conquistas
+            label_singular: Conquista
+            widget: list
+            collapsed: true
+            summary: "{{fields.quando}} · {{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: quando, label: Quando, widget: string, required: false, hint: "Ex.: 06.06 ou ??.??" }
+              - { name: feita, label: Desbloqueada, widget: boolean, default: true, required: false }
+      - name: apostas
+        label: Apostas para o ano que vem
+        file: src/_data/capsula/apostas.json
+        fields:
+          - { name: titulo, label: Título, widget: string }
+          - name: apostas
+            label: Apostas
+            label_singular: Aposta
+            widget: list
+            required: false
+            summary: "{{fields.texto}}"
+            hint: "Sem nenhuma aposta, a folha mostra \"Em breve.\""
+            fields:
+              - { name: texto, label: Aposta, widget: string }
+              - { name: resultado, label: Resultado, widget: select, default: aberta, options: [{ label: Em aberto, value: aberta }, { label: Acertei, value: acertei }, { label: Errei, value: errei }] }
+      - name: carta
+        label: Carta lacrada
+        file: src/_data/capsula/carta.json
+        fields:
+          - { name: para, label: Para quem, widget: string }
+          - { name: abrir_em, label: Abrir em, widget: datetime, type: date, format: YYYY-MM-DD }
+          - { name: selo, label: Letras do selo, widget: string }
+          - { name: texto, label: Texto da carta, widget: markdown, required: false, hint: "A página só mostra o texto depois da data. Mas o repositório do site é público: o que for salvo aqui já pode ser lido no GitHub. Para manter segredo, guarde o texto em outro lugar e cole aqui no dia." }
+          - { name: assinatura, label: Assinatura, widget: string, required: false }
 
   - name: fixas
     label: Sobre mim e redes
