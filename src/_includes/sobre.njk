@@ -37,7 +37,7 @@ layout: base.njk
   {% endif %}
 
   {#- Hábitos, Vida em semanas, Jogos e a Cápsula não guardam itens: entram junto das pastas como atalhos de programa #}
-  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe", w: 156, h: 132 }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe", w: 88, h: 104 }, jogos: { img: "/midia/icones/dado.svg", exe: "roleta.exe", w: 96, h: 96 }, capsula: { img: "/midia/icones/memory-card.svg", exe: "capsula.exe", w: 88, h: 104 } } %}
+  {%- set icones = { habitos: { img: "/midia/icones/hp.svg", exe: "habitos.exe" }, semanas: { img: "/midia/icones/ampulheta.svg", exe: "semanas.exe" }, jogos: { img: "/midia/icones/dado.svg", exe: "roleta.exe" }, capsula: { img: "/midia/icones/memory-card.svg", exe: "capsula.exe" } } %}
   <section class="inicio-secao" aria-labelledby="abra-uma-pasta">
     <h2 class="aba-titulo" id="abra-uma-pasta"><span class="aba-num">01</span>Abra uma pasta e explore</h2>
     <ul class="area-pastas inicio-pastas">
@@ -63,7 +63,7 @@ layout: base.njk
       {%- if i %}
       <li>
         <a class="atalho" href="{{ p.url }}">
-          <span class="atalho-icone"><img src="{{ i.img }}" alt="" width="{{ i.w }}" height="{{ i.h }}"></span>
+          <span class="atalho-icone"><img src="{{ i.img }}" alt="" width="96" height="96"></span>
           <span>{{ p.data.title }}</span>
           <small>{{ i.exe }}</small>
         </a>

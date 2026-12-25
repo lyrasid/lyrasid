@@ -1018,6 +1018,9 @@ main > .post-it { max-width: 36rem; margin-bottom: 2.5rem; rotate: -.6deg; }
 .atalho-icone { position: relative; display: grid; place-items: center; width: 4.5rem; height: 4rem; }
 .atalho-icone img { width: auto; height: 3.4rem; image-rendering: pixelated; filter: drop-shadow(0 3px 4px rgba(43, 29, 22, .22)); transition: transform .2s cubic-bezier(.2, .9, .3, 1.2); }
 .atalho-icone::after { content: "↗"; position: absolute; left: 0; bottom: 0; width: 1.1rem; height: 1.1rem; font-family: var(--f-sis); font-size: .95rem; line-height: 1.05rem; color: var(--tinta); background: var(--papel); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+/* na página inicial, do mesmo tamanho dos ícones das pastas */
+.inicio-pastas .atalho-icone, .inicio-pastas .atalho-icone img { width: 72px; height: 72px; }
+.inicio-pastas .atalho-icone::after { left: -8px; bottom: -4px; }
 .atalho:hover img, .atalho:focus-visible img { transform: translateY(-6px) scale(1.07); }
 .atalho > span:not(.atalho-icone) { padding: .05rem .4rem; font-size: .9rem; line-height: 1.2; border-radius: 3px; }
 .atalho:hover > span:not(.atalho-icone), .atalho:focus-visible > span:not(.atalho-icone) { color: var(--papel); background: var(--tinta); }
@@ -1036,6 +1039,9 @@ h1 + .caminho { margin-top: -1rem; }
   .inicio { gap: 2.25rem; }
   .inicio-pastas { gap: 1rem 0; }
   .pasta .pasta-icone { width: 48px; height: 48px; margin-top: 7px; }
+  .inicio-pastas .atalho-icone, .inicio-pastas .atalho-icone img { width: 48px; height: 48px; }
+  .inicio-pastas .atalho-icone { margin-top: 7px; }
+  .inicio-pastas .atalho-icone::after { width: 16px; height: 16px; font-size: 14px; line-height: 15px; }
   .inicio-pastas :is(.pasta, .atalho) { width: 5.4rem; padding-inline: 0; }
   .novidades li { grid-template-columns: minmax(0, 1fr) auto; }
   .novidades li a { grid-column: 1 / -1; grid-row: 2; }
