@@ -455,7 +455,13 @@ mark.vermelho { --grifo: 190, 70, 95; }
 .estante-vazia { font-style: italic; opacity: .6; }
 
 /* ficha de um item da estante: abre numa janela ("a_odisseia.txt") do tamanho do conteúdo */
-.janela.janela-ficha { width: min(46rem, 92vw); height: fit-content; max-height: 88dvh; }
+/* flex em vez da grade das outras janelas: no Safari, a linha de 1fr dentro de uma altura fit-content
+   muda de tamanho quando a barra de endereço some, e a janela encolhia ao rolar a página.
+   svh pelo mesmo motivo: é a tela com a barra à mostra, que não varia durante a rolagem */
+.janela.janela-ficha { width: min(46rem, 92vw); height: fit-content; max-height: 88vh; max-height: 88svh; }
+.janela.janela-ficha[open] { display: flex; flex-direction: column; }
+.janela-ficha > * { flex: none; }
+.janela-ficha > .janela-corpo { flex: 0 1 auto; min-height: 0; }
 .janela-ficha .ficha-estante .tipo { display: none; } /* o tipo vai na barra de status */
 .janela-ficha .janela-status span:last-child { flex: 0 1 auto; white-space: nowrap; }
 .ficha-estante { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1.75rem; align-items: start; }
@@ -661,6 +667,9 @@ body.negado .console { color: #ff5f4e; animation: tremer .09s 4; }
   .pasta { width: 6rem; }
   .pasta img { width: 3.5rem; }
   .janela { width: 100vw; height: 100dvh; }
+  /* com uma janela aberta, o dedo rola só o conteúdo dela, não a página atrás */
+  html:has(.janela[open], .cozinha[open]) { overflow: hidden; }
+  .janela-corpo { overscroll-behavior: contain; }
   .janela-corpo { padding: 1rem .9rem 2rem; }
   .janela-status span:last-child { flex: 0 0 4.5rem; }
   .cozinha { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
