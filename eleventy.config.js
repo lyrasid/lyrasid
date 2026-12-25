@@ -68,11 +68,14 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("paginas", (api) => visiveis(api, "src/paginas/*.md"));
   eleventyConfig.addCollection("textos", (api) => visiveis(api, "src/conteudo/*.md"));
+  // do terminado mais recente para o mais antigo, com o que está em andamento na frente
+  const agora = Date.now();
+  const ordemNaEstante = ({ data }) => +(dataValida(data.data) ?? (dataValida(data.inicio) ? agora : 0));
   eleventyConfig.addCollection("estante", (api) =>
     api
       .getFilteredByGlob("src/estante/*.md")
       .filter((i) => !i.data.oculto)
-      .sort((a, b) => Number(new Date(b.data.data ?? 0)) - Number(new Date(a.data.data ?? 0)) || a.data.title.localeCompare(b.data.title))
+      .sort((a, b) => ordemNaEstante(b) - ordemNaEstante(a) || a.data.title.localeCompare(b.data.title))
   );
 
   // caminho do arquivo no repositório, usado pelo modo de edição para salvar
