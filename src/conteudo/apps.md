@@ -10,6 +10,7 @@ blocos:
 
       - [App financeiro para casais](https://app-financeiro-steel.vercel.app/login), famílias e parceiros de casa
     ao_lado: false
+icone: /midia/icones/celular.svg
 ordem: 2
 oculto: false
 ---

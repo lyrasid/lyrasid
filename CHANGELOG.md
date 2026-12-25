@@ -4,6 +4,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 
 ## Versão 0.14 · 25.12.2026
 
+- **Pastas com ícone próprio:** todas as pastas da página inicial e de Outros hobbys trocam a pasta amarela por um ícone em pixel, como a logo d'A Ciência Explica em Divulgação científica, a câmera em Fotografias e a parada de mão em Esportes. O ícone de cada uma se troca no painel, na opção nova "Ícone na página inicial" ("Páginas do menu") ou "Ícone" ("Outros hobbys").
 - **Página nova: Cápsula de 2026** (`/capsula-2026/`), o ano guardado num memory card: carrossel de fotos por mês, Replay da Steam com gráfico clicável, trilha, prateleiras montadas com a Estante, mapa dos lugares, conquistas, apostas para 2027 e uma carta lacrada. Tudo se edita no painel, em "Cápsula 2026: fotos" e "Cápsula 2026: textos".
 - **Estante mostra o que está em andamento em todos os meses:** livro, série ou jogo começado e ainda não terminado aparece em cada mês, do começo até o mês atual, e não só no mês em que começou. Esses itens também passam a vir na frente dos já terminados.
 

@@ -46,7 +46,11 @@ layout: base.njk
       {%- if n %}
       <li style="--atraso: {{ loop.index0 * 50 }}ms">
         <a class="pasta" href="{{ p.url }}">
+          {%- if p.data.icone %}
+          <img class="pasta-icone" src="{{ p.data.icone }}" alt="" width="96" height="96">
+          {%- else %}
           <img src="/midia/adesivos/pasta.svg" alt="" width="120" height="100">
+          {%- endif %}
           {#- "Desenhos&Pinturas" quebra depois do & na pasta estreita #}
           <span>{{ p.data.title | escape | replace("&amp;", "&amp;<wbr>") | safe }}</span>
           <small>{{ n }} {% if n == 1 %}item{% else %}itens{% endif %}</small>

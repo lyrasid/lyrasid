@@ -14,7 +14,11 @@ layout: base.njk
   {%- for item in itens %}
   <li id="{{ item.fileSlug }}" style="--atraso: {{ loop.index0 * 70 }}ms; --giro: {{ loop.index0 % 3 - 1 }}deg">
     <button type="button" class="pasta" aria-haspopup="dialog" data-janela="janela-{{ item.fileSlug }}">
+      {%- if item.data.icone %}
+      <img class="pasta-icone" src="{{ item.data.icone }}" alt="" width="96" height="96">
+      {%- else %}
       <img src="/midia/adesivos/pasta.svg" alt="" width="120" height="100">
+      {%- endif %}
       <span>{{ item.data.title }}</span>
     </button>
   </li>

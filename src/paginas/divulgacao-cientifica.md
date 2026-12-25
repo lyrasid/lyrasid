@@ -2,6 +2,7 @@
 title: Divulgação científica
 ordem: 1
 papel: quadriculado
+icone: /midia/icones/ciencia-explica.svg
 adesivos:
   - imagem: /midia/adesivos/frasco.svg
     descricao: Frasco de laboratório

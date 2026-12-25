@@ -1,6 +1,7 @@
 ---
 title: Plantas
 ordem: 9
+icone: /midia/icones/planta.svg
 papel: quadriculado
 adesivos:
   - imagem: /midia/adesivos/folha.svg
