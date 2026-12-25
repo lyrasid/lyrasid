@@ -393,7 +393,7 @@ collections:
       - { name: autor, label: Autoria (autor, diretor, estúdio, artista, canal), widget: string, required: false }
       - { name: ano, label: Ano da obra, widget: string, required: false }
       - { name: nota, label: Nota (0 a 5), widget: number, value_type: int, min: 0, max: 5, required: false }
-      - { name: inicio, label: Quando comecei, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Livro, série e jogo levam tempo: com esta data o item entra em todos os meses do período." }
+      - { name: inicio, label: Quando comecei, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "Livro, série e jogo levam tempo: com esta data o item entra em todos os meses do período. Sem \"Quando terminei\", conta como em andamento e aparece até o mês atual." }
       - { name: data, label: Quando terminei, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
       - name: pausas
         label: Pausas
