@@ -2,6 +2,10 @@
 
 O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no funcionamento e na aparência; textos, fotos e itens da estante editados pelo painel ficam de fora (estão no [histórico de commits](https://github.com/lyrasid/lyrasid/commits/main)).
 
+## Versão 0.15 · 26.12.2026
+
+- **Cápsula de 2026 com a trilha alinhada:** no computador, a janela da playlist estica até a base do Replay Steam.
+
 ## Versão 0.14 · 25.12.2026
 
 - **Pastas com ícone próprio:** todas as pastas da página inicial e de Outros hobbys trocam a pasta amarela por um ícone em pixel, como a logo d'A Ciência Explica em Divulgação científica, a câmera em Fotografias e a parada de mão em Esportes. O ícone de cada uma se troca no painel, na opção nova "Ícone na página inicial" ("Páginas do menu") ou "Ícone" ("Outros hobbys").
