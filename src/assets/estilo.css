@@ -1083,6 +1083,10 @@ h1 + .caminho { margin-top: -1rem; }
 .capsula-soltas { align-items: start; }
 .capsula-coluna { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
 .capsula-coluna .janela-fixa { flex: none; }
+/* a trilha estica até a base da coluna alinhar com a do Replay; empilhada no celular, fica com 352px */
+.capsula-coluna { align-self: stretch; }
+.capsula-coluna .janela-fixa:has(.capsula-trilha) { flex: 1 0 auto; display: flex; flex-direction: column; }
+.capsula .janela-corpo:has(> .capsula-trilha) { flex: 1; display: flex; flex-direction: column; }
 :is(.capsula-tipo, .capsula-quando, .capsula-linha span, .capsula-jogos span, .capsula-progresso p, .capsula-posicao, .capsula-placar, .capsula small) { font-family: var(--f-sis); font-size: 1.05rem; line-height: 1.15; }
 
 /* barra de progresso em blocos, como nos instaladores antigos */
@@ -1150,7 +1154,7 @@ h1 + .caminho { margin-top: -1rem; }
 /* atalhos e trilha */
 .capsula-atalhos { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; }
 .capsula .janela-corpo:has(> .capsula-trilha) { padding: 10px; }
-.capsula-trilha { display: block; width: 100%; border: 0; border-radius: 12px; }
+.capsula-trilha { display: block; flex: 1 0 352px; width: 100%; border: 0; border-radius: 12px; }
 
 /* prateleiras: as lombadas são os itens da estante do ano */
 .capsula-estante > h2 { margin-bottom: 22px; font-size: 2rem; }
