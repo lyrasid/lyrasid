@@ -11,23 +11,18 @@
       "feita": true
     },
     {
-      "titulo": "13 dias seguidos na Steam",
-      "quando": "16.06",
-      "feita": true
-    },
-    {
       "titulo": "1º Pint of Science de Barretos",
-      "quando": "2026",
+      "quando": "19.05",
       "feita": true
     },
     {
       "titulo": "Avaliar pôsteres no 4º EBDC",
-      "quando": "setembro",
+      "quando": "05 a 07.09",
       "feita": true
     },
     {
       "titulo": "Ilustrar um verbete da Wikipédia",
-      "quando": "setembro",
+      "quando": "05 a 07.09",
       "feita": true
     },
     {
@@ -36,29 +31,44 @@
       "feita": true
     },
     {
-      "titulo": "Quatro notas 5 na estante",
-      "quando": "02.11",
-      "feita": true
-    },
-    {
       "titulo": "Dez anos de amizade em Ilhabela",
       "quando": "21.11",
       "feita": true
     },
     {
-      "titulo": "Entrar num clube do livro",
-      "quando": "24.11",
+      "titulo": "conquista secreta",
+      "quando": "??.??",
+      "feita": false
+    },
+    {
+      "titulo": "conquista secreta",
+      "quando": "??.??",
+      "feita": false
+    },
+    {
+      "titulo": "Conclusão do curso de gestão de projetos",
+      "quando": "06.03",
       "feita": true
     },
     {
-      "titulo": "conquista secreta",
-      "quando": "??.??",
-      "feita": false
+      "titulo": "Curso de vibecode",
+      "quando": "30.03",
+      "feita": true
     },
     {
-      "titulo": "conquista secreta",
-      "quando": "??.??",
-      "feita": false
+      "titulo": "Primeira música no Ukulele (Peixinhos do Mar)",
+      "quando": "14.12",
+      "feita": true
+    },
+    {
+      "titulo": "Participei em mobilizações políticas durante as eleições em Barretos",
+      "quando": "setembro",
+      "feita": true
+    },
+    {
+      "titulo": "Fui em ótimos shows: João Rock, Esporro no Sertão, Festa do Peão,",
+      "quando": "",
+      "feita": true
     }
   ]
 }
