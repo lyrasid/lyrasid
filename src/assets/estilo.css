@@ -1217,10 +1217,13 @@ h1 + .caminho { margin-top: -1rem; }
 .capsula-folha h2 + * { margin-top: 30px; }
 .capsula-apostas { min-height: 330px; }
 .capsula-apostas li { display: flex; align-items: flex-end; gap: 12px; min-height: 60px; }
-.capsula-apostas li b { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-bottom: 3px; font-family: "Schoolbell", cursive; font-size: 1.8rem; font-weight: 400; line-height: 1; background: var(--papel); border: 2px solid var(--tinta); border-radius: 3px; }
+.capsula .capsula-caixa { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-bottom: 1px; padding: 0; font-family: "Schoolbell", cursive; font-size: 1.4rem; line-height: 1; color: var(--tinta); background: var(--papel); border: 2px solid var(--tinta); border-radius: 3px; }
+/* as caixas só se marcam no modo de edição: fora dele, quem visita não muda o placar */
+html:not(.edicao) .capsula .capsula-caixa { pointer-events: none; }
+html.edicao .capsula .capsula-caixa { cursor: pointer; }
 .capsula-apostas li span { flex: 1; }
-.capsula-apostas .acertei b { color: var(--musgo); }
-.capsula-apostas .errei b { color: var(--vinho); }
+.capsula .acertei .capsula-caixa { color: var(--musgo); }
+.capsula .errei .capsula-caixa { color: var(--vinho); }
 .capsula-apostas li small, .capsula-folha .capsula-placar { line-height: 30px; }
 .capsula .capsula-placar { margin-top: 30px; color: var(--tinta-2); }
 .capsula-folha .texto p { margin-bottom: 30px; }

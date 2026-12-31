@@ -2,6 +2,11 @@
 
 O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no funcionamento e na aparência; textos, fotos e itens da estante editados pelo painel ficam de fora (estão no [histórico de commits](https://github.com/lyrasid/lyrasid/commits/main)).
 
+## Versão 0.16 · 31.12.2026
+
+- **Vida em semanas de janeiro a dezembro:** cada linha agora é um ano do calendário, e a primeira começa no meio, na semana do nascimento. Nas fases da vida, a cor muda no começo do ano.
+- **Apostas da Cápsula com caixas que se marcam:** as caixas ficaram menores e, no modo de edição, cada clique alterna entre em aberto, acertei e errei.
+
 ## Versão 0.15 · 26.12.2026
 
 - **Cápsula de 2026 com a trilha alinhada:** no computador, a janela da playlist estica até a base do Replay Steam.
