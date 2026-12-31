@@ -1,0 +1,108 @@
+{
+  "telas": [
+    {
+      "type": "numeros",
+      "titulo": "2026 em números",
+      "itens": [
+        { "numero": "6", "nome": "lugares" },
+        { "numero": "5", "nome": "shows" },
+        { "numero": "14", "nome": "jogos" },
+        { "numero": "158", "nome": "fotos nesta cápsula" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Janeiro a março",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/01-janeiro-02.webp", "legenda": "Réveillon" },
+        { "imagem": "/midia/capsula-2026/02-fevereiro-07.webp", "legenda": "Carnaval" },
+        { "imagem": "/midia/capsula-2026/02-fevereiro-15.webp", "legenda": "Rio de Janeiro" },
+        { "imagem": "/midia/capsula-2026/03-marco-08.webp", "legenda": "Chegou a câmera" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Abril a junho",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/05-maio-01.webp", "legenda": "Barretos Motorcycles" },
+        { "imagem": "/midia/capsula-2026/05-maio-05.webp", "legenda": "1º Pint of Science de Barretos" },
+        { "imagem": "/midia/capsula-2026/06-junho-10.webp", "legenda": "A turma na sala" },
+        { "imagem": "/midia/capsula-2026/06-junho-07.webp", "legenda": "Chapéu de palha" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Voltei para o circo",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/06-junho-01.webp", "legenda": "Junho" },
+        { "imagem": "/midia/capsula-2026/07-julho-06.webp", "legenda": "Julho" },
+        { "imagem": "/midia/capsula-2026/09-setembro-21.webp", "legenda": "Setembro" },
+        { "imagem": "/midia/capsula-2026/11-novembro-12.webp", "legenda": "Novembro" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Julho a setembro",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/08-agosto-07.webp", "legenda": "Mesa nova" },
+        { "imagem": "/midia/capsula-2026/08-agosto-09.webp", "legenda": "1ª vez na Festa do Peão" },
+        { "imagem": "/midia/capsula-2026/09-setembro-02.webp", "legenda": "Festival ABCR" },
+        { "imagem": "/midia/capsula-2026/09-setembro-06.webp", "legenda": "IV EBDC" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Outubro a dezembro",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/10-outubro-17.webp", "legenda": "Eleições" },
+        { "imagem": "/midia/capsula-2026/11-novembro-07.webp", "legenda": "Litoral" },
+        { "imagem": "/midia/capsula-2026/11-novembro-08.webp", "legenda": "Filiação ao PT" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-12.webp", "legenda": "Dezembro" }
+      ]
+    },
+    { "type": "mapa", "titulo": "Por onde andei" },
+    {
+      "type": "perguntas",
+      "titulo": "Adivinhe",
+      "perguntas": [
+        { "pergunta": "Em que mês eu mais joguei?", "resposta": "Junho", "detalhe": "30% do tempo de jogo do ano, com 13 dias seguidos" },
+        { "pergunta": "E qual jogo eu mais joguei?", "resposta": "ARC Raiders", "detalhe": "63% do tempo de jogo, em 170 sessões" }
+      ]
+    },
+    {
+      "type": "conquistas",
+      "titulo": "Conquistas do ano",
+      "conquistas": [
+        "Concluí o curso de gestão de projetos",
+        "Participei do 1º Pint of Science de Barretos",
+        "Participei como avaliador de pôster do 4º EBDC",
+        "Criei este site e alguns apps",
+        "Coordenei a manifestação de vira voto em Barretos",
+        "Me filiei ao PT Barretos",
+        "Toquei minha primeira música no ukulele",
+        "Fiz marcenaria: mesa, cômoda do banheiro e cama",
+        "Desenhei, cozinhei e escrevi mais"
+      ],
+      "bloqueada": "Comecei a ler 3 livros e não terminei nenhum"
+    },
+    {
+      "type": "estante",
+      "titulo": "As notas 5 do ano",
+      "itens": ["A Odisseia", "Atlanta", "Carrie", "MasterChef Profissionais (6ª temporada)", "Oração para desaparecer"]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Amizades",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/06-junho-11.webp", "legenda": "" },
+        { "imagem": "/midia/capsula-2026/05-maio-08.webp", "legenda": "" },
+        { "imagem": "/midia/capsula-2026/11-novembro-05.webp", "legenda": "" }
+      ]
+    },
+    {
+      "type": "votacao",
+      "titulo": "O que eu vou cumprir em 2027?",
+      "apostas": ["Comprar uma bike", "Economizar 6 mil reais", "Ler dois livros de ficção", "Fazer duas viagens", "Finalizar o app financeiro", "Escrever o artigo sobre a 1ª edição do Pint of Science em Barretos", "Tirar mais fotos"]
+    }
+  ]
+}
