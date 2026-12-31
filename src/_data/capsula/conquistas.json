@@ -6,7 +6,7 @@
       "feita": true
     },
     {
-      "titulo": "Duas colheitas de amora",
+      "titulo": "Colhi frutas em casa: Duas colheitas de amora e 3 tomates",
       "quando": "08.03 e 14.09",
       "feita": true
     },
@@ -31,21 +31,6 @@
       "feita": true
     },
     {
-      "titulo": "Dez anos de amizade em Ilhabela",
-      "quando": "21.11",
-      "feita": true
-    },
-    {
-      "titulo": "conquista secreta",
-      "quando": "??.??",
-      "feita": false
-    },
-    {
-      "titulo": "conquista secreta",
-      "quando": "??.??",
-      "feita": false
-    },
-    {
       "titulo": "Conclusão do curso de gestão de projetos",
       "quando": "06.03",
       "feita": true
@@ -66,8 +51,18 @@
       "feita": true
     },
     {
-      "titulo": "Fui em ótimos shows: João Rock, Esporro no Sertão, Festa do Peão,",
+      "titulo": "Fui em ótimos shows: João Rock, Esporro no Sertão, Festa do Peão, Rodeio pela Vida",
       "quando": "",
+      "feita": true
+    },
+    {
+      "titulo": "Fortaleci amizades antigas e conheci pessoas novas",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Filiação ao PT Barretos",
+      "quando": "novembro",
       "feita": true
     }
   ]
