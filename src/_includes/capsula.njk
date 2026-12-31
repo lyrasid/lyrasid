@@ -236,7 +236,7 @@ layout: base.njk
       <div class="ap-telas">
         <section class="ap-tela ap-abertura">
           {% if c.abertura.capa %}<img src="{{ c.abertura.capa }}" alt="" sizes="100vw" style="object-position: 50% {{ c.abertura.capa_altura | default(50) }}%">{% endif %}
-          <div><h2>Meu {{ ano }}</h2><p>carregando save {{ ano }}…</p>{{ barra(100) }}</div>
+          <div>{% if c.abertura.perfil %}<span class="capsula-perfil"><img src="{{ c.abertura.perfil }}" alt="Foto de {{ site.nome }}" sizes="160px"></span>{% endif %}<h2>Melhores Momentos {{ ano }}</h2><p>carregando save {{ ano }}…</p>{{ barra(100) }}</div>
         </section>
         {%- for t in telas %}
         <section class="ap-tela ap-{{ t.type }}" hidden>

@@ -7,6 +7,7 @@ O que mudou no site, do mais novo para o mais antigo. Só entram mudanças no fu
 - **Vida em semanas de janeiro a dezembro:** cada linha agora é um ano do calendário, e a primeira começa no meio, na semana do nascimento. Nas fases da vida, a cor muda no começo do ano.
 - **Apostas da Cápsula com caixas que se marcam:** as caixas ficaram menores e, no modo de edição, cada clique alterna entre em aberto, acertei e errei.
 - **Cápsula com modo apresentação:** o botão "Apresentar" conta o ano em tela cheia, uma tela por vez, com fotos, mapa, perguntas para adivinhar e votação das apostas. Avança com clique, seta ou controle de slides, e o roteiro se edita no painel, em "Cápsula 2026: textos".
+- **Capa nova na apresentação da Cápsula:** o título agora é "Melhores Momentos 2026", com a foto de perfil da cápsula em cima.
 
 ## Versão 0.15 · 26.12.2026
 

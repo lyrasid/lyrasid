@@ -83,15 +83,8 @@
       "fotos": [
         { "imagem": "/midia/capsula-2026/12-dezembro-14.webp", "legenda": "Um brinde" },
         { "imagem": "/midia/capsula-2026/12-dezembro-15.webp", "legenda": "Lira no circo" },
-        { "imagem": "/midia/capsula-2026/12-dezembro-12.webp", "legenda": "" }
-      ]
-    },
-    {
-      "type": "fotos",
-      "titulo": "Fim de ano",
-      "fotos": [
-        { "imagem": "/midia/capsula-2026/12-dezembro-16.webp", "legenda": "Soneca coletiva" },
-        { "imagem": "/midia/capsula-2026/12-dezembro-17.webp", "legenda": "Piquenique no Lago" }
+        { "imagem": "/midia/capsula-2026/12-dezembro-12.webp", "legenda": "" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-16.webp", "legenda": "Soneca coletiva" }
       ]
     },
     { "type": "mapa", "titulo": "Por onde andei" },
@@ -130,7 +123,8 @@
       "fotos": [
         { "imagem": "/midia/capsula-2026/06-junho-11.webp", "legenda": "" },
         { "imagem": "/midia/capsula-2026/05-maio-08.webp", "legenda": "" },
-        { "imagem": "/midia/capsula-2026/11-novembro-05.webp", "legenda": "" }
+        { "imagem": "/midia/capsula-2026/11-novembro-05.webp", "legenda": "" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-17.webp", "legenda": "" }
       ]
     },
     {
