@@ -29,7 +29,7 @@ layout: base.njk
           <h1 data-arquivo="{{ page.inputPath | arquivo }}" data-campo="title" data-editar="linha" data-rotulo="Título da página">{{ title }}</h1>
           {% if c.abertura.frase %}<p>{{ c.abertura.frase }}</p>{% endif %}
         </div>
-        <div class="capsula-progresso" data-ano="{{ ano }}"><p>SAVE {{ ano }}</p>{{ barra(100) }}</div>
+        <div class="capsula-progresso" data-ano="{{ ano }}"><p>SAVE {{ ano }}</p>{{ barra(100) }}{% if c.apresentacao.telas.length %}<button type="button" class="ap-abrir">▶ Apresentar</button>{% endif %}</div>
       </div>
     </div>
     <div class="janela-status">{% include "caminho.njk" %}<span>não desligue o console</span></div>
@@ -227,5 +227,51 @@ layout: base.njk
     </section>
     {% endif %}
   </div>
+  {#- Modo apresentação: uma tela por vez, em tela cheia. O roteiro está em _data/capsula/apresentacao.json.
+      data-passo="n" só aparece no enésimo avanço dentro da tela; quem controla é o apresentacao.js. -#}
+  {%- set telas = c.apresentacao.telas %}
+  <dialog class="ap" aria-label="Apresentação: {{ title }}">
+    <div class="ap-palco" tabindex="-1" autofocus>{# foco aqui, e não no botão de fechar: senão a barra de espaço sairia da apresentação #}
+      <div class="janela-barra"><span class="janela-titulo">capsula_{{ ano }}.exe</span><button type="button" class="ap-fechar" aria-label="Sair da apresentação">×</button></div>
+      <div class="ap-telas">
+        <section class="ap-tela ap-abertura">
+          {% if c.abertura.capa %}<img src="{{ c.abertura.capa }}" alt="" sizes="100vw" style="object-position: 50% {{ c.abertura.capa_altura | default(50) }}%">{% endif %}
+          <div><h2>Meu {{ ano }}</h2><p>carregando save {{ ano }}…</p>{{ barra(100) }}</div>
+        </section>
+        {%- for t in telas %}
+        <section class="ap-tela ap-{{ t.type }}" hidden>
+          <h2>{{ t.titulo }}</h2>
+          {%- if t.type == "numeros" %}
+          <div class="ap-lista">{% for n in t.itens %}<p data-passo="{{ loop.index0 }}"><b>{{ n.numero }}</b><span>{{ n.nome }}</span></p>{% endfor %}</div>
+          {%- elif t.type == "fotos" %}
+          <div class="ap-fila">{% for f in t.fotos %}<figure data-passo="{{ loop.index0 }}"><img src="{{ f.imagem }}" alt="{{ f.legenda or t.titulo }}" sizes="(max-width: 768px) 50vw, 40vw">{% if f.legenda %}<figcaption>{{ f.legenda }}</figcaption>{% endif %}</figure>{% endfor %}</div>
+          {%- elif t.type == "mapa" %}
+          <div class="ap-dupla">
+            <div class="capsula-mapa" inert>
+              {% include "capsula-mapa-geral.svg" %}
+              <svg class="capsula-ligacao" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M63.7 45.6h4.4v5h-4.4zM65.9 50.6V60" fill="none" stroke="#2b1d16" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+              {%- for l in lugares %}{% if l.mapa != "litoral" %}<div data-passo="{{ loop.index0 }}">{{ alfinete(l, -1) }}</div>{% endif %}{% endfor %}
+              <div class="capsula-recorte"><p>litoral norte</p><div>{% include "capsula-mapa-litoral.svg" %}{%- for l in lugares %}{% if l.mapa == "litoral" %}<div data-passo="{{ loop.index0 }}">{{ alfinete(l, -1) }}</div>{% endif %}{% endfor %}</div></div>
+            </div>
+            <ol>{% for l in lugares %}<li data-passo="{{ loop.index0 }}"><strong>{{ l.nome }}</strong><span>{{ l.quando }}</span></li>{% endfor %}</ol>
+          </div>
+          {%- elif t.type == "perguntas" %}
+          <div class="ap-lista">{% for p in t.perguntas %}<div data-passo="{{ loop.index0 * 2 }}"><p>{{ p.pergunta }}</p><p class="ap-resposta" data-passo="{{ loop.index0 * 2 + 1 }}"><b>{{ p.resposta }}</b><span>{{ p.detalhe }}</span></p></div>{% endfor %}</div>
+          {%- elif t.type == "conquistas" %}
+          <ul{% if t.conquistas.length > 5 %} class="muitas"{% endif %}>{% for q in t.conquistas %}<li data-passo="{{ loop.index }}"><svg aria-hidden="true" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#2b1d16" d="M2 0h6v1h2v4H8v1H6v2h2v2H2V8h2V6H2V5H0V1h2z"/><path fill="currentColor" d="M3 1h4v4H3zM1 2h1v2H1zM8 2h1v2H8z"/></svg><span>{{ q }}</span></li>{% endfor %}
+          {% if t.bloqueada %}<li class="bloqueada" data-passo="{{ t.conquistas.length + 1 }}"><svg aria-hidden="true" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#2b1d16" d="M2 0h6v1h2v4H8v1H6v2h2v2H2V8h2V6H2V5H0V1h2z"/><path fill="currentColor" d="M3 1h4v4H3zM1 2h1v2H1zM8 2h1v2H8z"/></svg><span>{{ t.bloqueada }}</span><small>bloqueada</small></li>{% endif %}</ul>
+          {%- elif t.type == "estante" %}
+          <div class="ap-capas">{% for nome in t.itens %}{% set passo = loop.index0 %}{% for i in collections.estante %}{% if i.data.title == nome %}<figure data-passo="{{ passo }}">{% if i.data.capa %}<img src="{{ i.data.capa }}" alt="" sizes="(max-width: 768px) 30vw, 20vw">{% endif %}<figcaption>{{ nome }}<span aria-label="Nota {{ i.data.nota }} de 5">{{ i.data.nota | estrelas }}</span></figcaption></figure>{% endif %}{% endfor %}{% endfor %}</div>
+          {%- elif t.type == "votacao" %}
+          <p class="ap-dica">Um clique na aposta, um voto.</p>
+          <ul>{% for a in t.apostas %}<li><button type="button" class="ap-voto"><span>{{ a }}</span><i aria-hidden="true"></i><b>0</b></button><button type="button" class="ap-menos" aria-label="Tirar um voto de {{ a }}">−</button></li>{% endfor %}</ul>
+          {%- endif %}
+        </section>
+        {%- endfor %}
+      </div>
+      <div class="ap-pe"><button type="button" class="ap-voltar" aria-label="Voltar">◀</button><span class="ap-posicao" aria-live="polite"></span><button type="button" class="ap-avancar" aria-label="Avançar">▶</button></div>
+    </div>
+  </dialog>
 </div>
 <script src="/assets/capsula.js?v={{ "/assets/capsula.js" | versao }}" type="module"></script>
+<script src="/assets/apresentacao.js?v={{ "/assets/apresentacao.js" | versao }}" type="module"></script>

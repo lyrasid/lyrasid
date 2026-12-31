@@ -1242,3 +1242,90 @@ html.edicao .capsula .capsula-caixa { cursor: pointer; }
   .capsula-folha h2 { font-size: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .capsula-grupo button { transition: none; } }
+
+/* ---------- apresentação da cápsula: letras medidas pela tela, para ler do sofá ---------- */
+.capsula .ap-abrir { display: block; width: 100%; margin-top: 10px; min-height: 44px; padding: 6px 18px; font-family: var(--f-sis); font-size: 1.3rem; line-height: 1; background: var(--amarelo); box-shadow: var(--relevo); }
+.capsula .ap-abrir:active { box-shadow: var(--relevo-fundo); }
+html:has(.ap[open]) { overflow: hidden; }
+.ap { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; color: var(--tinta); border: 0; }
+.ap-palco { --letra: clamp(1rem, 1.1vw + 1.1vh, 2.6rem); display: flex; flex-direction: column; width: 100%; height: 100%; padding: 3px; font-size: var(--letra); line-height: 1.3; background: var(--cinza-win); }
+.capsula .ap-palco:focus-visible { outline: 0; }
+.ap-palco .janela-barra { flex: none; }
+.capsula .ap-palco button { font-family: var(--f-sis); background: var(--cinza-win); box-shadow: var(--relevo); }
+.capsula .ap-palco button:disabled { opacity: .4; cursor: default; }
+.capsula .ap-fechar { width: 34px; height: 28px; padding: 0; font-size: 1.3rem; line-height: 1; }
+.ap-telas { flex: 1; min-height: 0; background: linear-gradient(var(--quadricula) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--quadricula) 1px, transparent 1px) 0 0 / 24px 24px, var(--papel); box-shadow: var(--relevo-fundo); cursor: pointer; }
+.ap-tela { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 3vh; width: 100%; height: 100%; padding: 3vh 4vw; overflow: auto; }
+.ap-tela[hidden] { display: none; }
+.ap-tela picture { display: contents; }
+.ap-tela h2 { margin: 0; font-size: 2em; line-height: 1.1; text-align: center; color: var(--vinho); }
+.ap [data-passo] { transition: opacity .35s; }
+.ap .oculto { opacity: 0; visibility: hidden; }
+.ap-pe { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 4px; font-family: var(--f-sis); font-size: 1.1rem; }
+.capsula .ap-pe button { width: 60px; height: 36px; }
+
+.ap-abertura { position: relative; justify-content: flex-end; padding: 0; }
+.ap-abertura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ap-abertura > div { position: relative; width: min(90%, 24em); margin-bottom: 8vh; padding: 1em 1.4em 1.3em; background: var(--papel); border: 2px solid var(--tinta); box-shadow: 6px 6px 0 rgba(43, 29, 22, .35); }
+.ap-abertura h2 { font-size: 2.8em; }
+.ap-abertura p { margin: .3em 0; font-family: var(--f-sis); text-align: center; }
+.ap-abertura .capsula-barra i { animation: ap-carregar 3s steps(20) both; }
+@keyframes ap-carregar { from { max-width: 0; } to { max-width: 100%; } }
+
+.ap-numeros .ap-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 4vh 6vw; }
+.ap-numeros p { text-align: center; }
+.ap-numeros b { display: block; font-family: var(--f-sis); font-size: 6em; font-weight: 400; line-height: .85; color: var(--vinho); }
+
+/* --soma e --p vêm do apresentacao.js: a linha usa a largura toda, sem passar de 62% da altura da tela */
+.ap-fila { display: flex; gap: 1.2vw; width: min(100%, 62vh * var(--soma, 3)); }
+.ap-fila figure { flex: var(--p, 1) 1 0; min-width: 0; margin: 0; }
+.ap-fila img { display: block; width: 100%; height: auto; border: 2px solid var(--tinta); box-shadow: 4px 4px 0 rgba(43, 29, 22, .2); }
+.ap-tela figcaption { margin-top: .5em; font-family: "Schoolbell", cursive; line-height: 1.15; text-align: center; }
+
+.ap-dupla { display: flex; align-items: center; justify-content: center; gap: 4vw; width: 100%; }
+.ap-dupla .capsula-mapa { flex: 0 1 calc(72vh * 76 / 62); }
+.ap-dupla ol { flex: 0 1 auto; }
+.ap-dupla li { margin-bottom: .6em; }
+.ap-dupla li :is(strong, span) { display: block; }
+.ap-dupla li strong { font-family: "Schoolbell", cursive; font-size: 1.25em; font-weight: 400; line-height: 1.1; }
+.ap-dupla li span { font-family: var(--f-sis); color: var(--tinta-2); }
+
+.ap-perguntas .ap-lista { display: grid; gap: 5vh; font-size: 1.3em; text-align: center; }
+.ap-resposta b { display: block; font-family: "Schoolbell", cursive; font-size: 2.2em; font-weight: 400; line-height: 1.1; color: var(--musgo); }
+.ap-resposta span { font-family: var(--f-sis); font-size: .8em; color: var(--tinta-2); }
+
+.ap-conquistas li { display: flex; align-items: center; gap: .8em; padding: .45em 0; font-size: 1.2em; }
+.ap-conquistas .muitas { columns: 2; column-gap: 3vw; }
+.ap-conquistas .muitas li { break-inside: avoid; }
+.ap-conquistas svg { flex: none; width: 2em; color: var(--amarelo); }
+.capsula .ap-conquistas small { font-size: .8em; }
+.ap-conquistas .bloqueada { color: var(--tinta-2); }
+.ap-conquistas .bloqueada svg { color: var(--cinza-win); }
+
+.ap-capas { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vh 2vw; }
+.ap-capas figure { width: min(16vw, 34vh); margin: 0; }
+.ap-capas img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 2px solid var(--tinta); }
+.ap-capas figcaption span { display: block; letter-spacing: 2px; color: var(--ocre); }
+
+.ap-votacao { cursor: default; }
+.ap-votacao ul { width: min(100%, 42em); }
+.ap-votacao li { display: flex; gap: .4em; margin-bottom: .35em; }
+.capsula .ap-palco .ap-voto { position: relative; display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1em; min-width: 0; padding: .4em .8em; font-family: inherit; text-align: left; background: var(--papel-claro); }
+.ap-voto > :is(span, b) { position: relative; z-index: 1; }
+.ap-voto b { font-family: var(--f-sis); font-size: 1.4em; font-weight: 400; line-height: 1; }
+.ap-voto i { position: absolute; inset: 2px auto 2px 2px; max-width: calc(100% - 4px); background: var(--postit); transition: width .3s; }
+.ap-menos { width: 2.4em; }
+
+@media (max-aspect-ratio: 1) {
+  .ap-fila { flex-wrap: wrap; justify-content: center; gap: 1.5vh 4vw; width: 100%; }
+  .ap-fila figure { flex: 0 0 calc(50% - 2vw); }
+  .ap-fila img { height: 27vh; object-fit: contain; border: 0; box-shadow: none; }
+  .ap-numeros b { font-size: 4em; }
+  .ap-dupla { flex-direction: column; }
+  .ap-dupla .capsula-mapa { flex: none; width: 100%; }
+  .ap-dupla ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5vw; }
+  .ap-conquistas .muitas { columns: 1; }
+  .ap-conquistas .muitas li { padding: .2em 0; font-size: 1em; }
+  .ap-capas figure { width: 26vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ap [data-passo], .ap-voto i { transition: none; } .ap-abertura .capsula-barra i { animation: none; } }

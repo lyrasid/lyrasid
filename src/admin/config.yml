@@ -703,6 +703,66 @@ collections:
             fields:
               - { name: texto, label: Aposta, widget: string }
               - { name: resultado, label: Resultado, widget: select, default: aberta, options: [{ label: Em aberto, value: aberta }, { label: Acertei, value: acertei }, { label: Errei, value: errei }] }
+      - name: apresentacao
+        label: Apresentação (telas em sequência)
+        file: src/_data/capsula/apresentacao.json
+        fields:
+          - name: telas
+            label: Telas
+            label_singular: Tela
+            widget: list
+            collapsed: true
+            hint: "A abertura entra sozinha. Para mudar a ordem, arraste."
+            types:
+              - name: numeros
+                label: Números
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: itens, label: Números, widget: list, summary: "{{fields.numero}} {{fields.nome}}", fields: [{ name: numero, label: Número, widget: string }, { name: nome, label: O que é, widget: string }] }
+              - name: fotos
+                label: Fotos
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: fotos, label: Fotos, label_singular: Foto, widget: list, summary: "{{fields.legenda}}", fields: [{ name: imagem, label: Foto, widget: image }, { name: legenda, label: Legenda, widget: string, required: false }] }
+              - name: mapa
+                label: Mapa dos lugares
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+              - name: perguntas
+                label: Perguntas para adivinhar
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: perguntas, label: Perguntas, widget: list, summary: "{{fields.pergunta}}", fields: [{ name: pergunta, label: Pergunta, widget: string }, { name: resposta, label: Resposta, widget: string }, { name: detalhe, label: Detalhe, widget: string, required: false }] }
+              - name: conquistas
+                label: Conquistas
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: conquistas, label: Conquistas, widget: list, field: { name: texto, label: Conquista, widget: string } }
+                  - { name: bloqueada, label: Conquista bloqueada (no fim), widget: string, required: false }
+              - name: estante
+                label: Itens da estante
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: itens, label: Itens, widget: list, hint: "O título igual ao da Estante.", field: { name: nome, label: Título, widget: string } }
+              - name: votacao
+                label: Votação
+                widget: object
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { name: titulo, label: Título, widget: string }
+                  - { name: apostas, label: Apostas, widget: list, field: { name: texto, label: Aposta, widget: string } }
       - name: carta
         label: Carta lacrada
         file: src/_data/capsula/carta.json
