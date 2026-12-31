@@ -1,69 +1,139 @@
 {
   "conquistas": [
     {
-      "titulo": "Começar o ukulele",
+      "titulo": "Comecei o ukulele",
       "quando": "02.03",
       "feita": true
     },
     {
-      "titulo": "Colhi frutas em casa: Duas colheitas de amora e 3 tomates",
-      "quando": "08.03 e 14.09",
-      "feita": true
-    },
-    {
-      "titulo": "1º Pint of Science de Barretos",
-      "quando": "19.05",
-      "feita": true
-    },
-    {
-      "titulo": "Avaliar pôsteres no 4º EBDC",
-      "quando": "05 a 07.09",
-      "feita": true
-    },
-    {
-      "titulo": "Ilustrar um verbete da Wikipédia",
-      "quando": "05 a 07.09",
-      "feita": true
-    },
-    {
-      "titulo": "Pôr este site no ar",
-      "quando": "13.09",
-      "feita": true
-    },
-    {
-      "titulo": "Conclusão do curso de gestão de projetos",
+      "titulo": "Concluí o curso de gestão de projetos",
       "quando": "06.03",
       "feita": true
     },
     {
-      "titulo": "Curso de vibecode",
+      "titulo": "Colhi frutas em casa: duas colheitas de amora e 3 tomates",
+      "quando": "08.03 e 14.09",
+      "feita": true
+    },
+    {
+      "titulo": "Fui à Orquestra em Barretos pela 1ª vez",
+      "quando": "27.03",
+      "feita": true
+    },
+    {
+      "titulo": "Fiz um curso de vibecode",
       "quando": "30.03",
       "feita": true
     },
     {
-      "titulo": "Primeira música no Ukulele (Peixinhos do Mar)",
-      "quando": "14.12",
+      "titulo": "Participei do 1º Pint of Science de Barretos",
+      "quando": "19.05",
+      "feita": true
+    },
+    {
+      "titulo": "Liberei o Aprove.me para a cliente",
+      "quando": "08.06",
+      "feita": true
+    },
+    {
+      "titulo": "Joguei RPG pela 1ª vez",
+      "quando": "16.08",
+      "feita": true
+    },
+    {
+      "titulo": "Vi o eclipse lunar",
+      "quando": "27.08",
+      "feita": true
+    },
+    {
+      "titulo": "Avaliei pôsteres no 4º EBDC",
+      "quando": "05 a 07.09",
+      "feita": true
+    },
+    {
+      "titulo": "Ilustrei um verbete da Wikipédia",
+      "quando": "05 a 07.09",
+      "feita": true
+    },
+    {
+      "titulo": "Criei este site e alguns apps",
+      "quando": "13.09",
       "feita": true
     },
     {
       "titulo": "Participei em mobilizações políticas durante as eleições em Barretos",
-      "quando": "setembro",
+      "quando": "setembro e outubro",
       "feita": true
     },
     {
-      "titulo": "Fui em ótimos shows: João Rock, Esporro no Sertão, Festa do Peão, Rodeio pela Vida",
+      "titulo": "Coordenei a manifestação de vira voto em Barretos",
+      "quando": "17.10",
+      "feita": true
+    },
+    {
+      "titulo": "Me filiei ao PT Barretos",
+      "quando": "novembro",
+      "feita": true
+    },
+    {
+      "titulo": "Toquei minha primeira música no Ukulele (Peixinhos do Mar)",
+      "quando": "14.12",
+      "feita": true
+    },
+    {
+      "titulo": "Fui a diversos shows: João Rock, Barretos Motorcycles, Esporro no Sertão, Festa do Peão, Rodeio pela Vida",
       "quando": "",
       "feita": true
     },
     {
-      "titulo": "Fortaleci amizades antigas e conheci pessoas novas",
+      "titulo": "Fortaleci amizades (Bebel, Arthur, Nildila, Pedro, João) e conheci pessoas novas",
       "quando": "2026",
       "feita": true
     },
     {
-      "titulo": "Filiação ao PT Barretos",
-      "quando": "novembro",
+      "titulo": "Desenhei, cozinhei e escrevi mais",
+      "quando": "2026",
       "feita": true
+    },
+    {
+      "titulo": "Senti que evoluí profissionalmente",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Participei de ótimos eventos",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Viajei bastante: São Paulo, Ilhabela, Rio de Janeiro e Ribeirão Preto",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Tive um ano de paz, sem problemas com quase ninguém",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Consegui consertar o carro",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Fiz marcenaria: mesa, cômoda do banheiro e cama",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Fiz o site da Rede EcoPopSol",
+      "quando": "2026",
+      "feita": true
+    },
+    {
+      "titulo": "Comecei a ler 3 livros e não terminei nenhum",
+      "quando": "2026",
+      "feita": false
     }
   ]
 }

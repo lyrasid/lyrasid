@@ -45,7 +45,9 @@ function abrir(caminho) {
   if (!arquivos.has(caminho)) {
     arquivos.set(caminho, gh(`/contents/${encodeURI(caminho)}?ref=${RAMO}`).then((r) => {
       const bytes = Uint8Array.from(atob(r.content.replace(/\n/g, "")), (c) => c.charCodeAt(0));
-      const [, fm, corpo] = new TextDecoder().decode(bytes).match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+      const texto = new TextDecoder().decode(bytes);
+      if (caminho.endsWith(".json")) return { dados: JSON.parse(texto), sha: r.sha };
+      const [, fm, corpo] = texto.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
       return { dados: yaml.load(fm) || {}, corpo, sha: r.sha };
     }));
   }
@@ -89,7 +91,7 @@ async function salvar() {
   const base = await gh(`/git/commits/${ref.object.sha}`);
   const tree = await Promise.all([...alterados].map(async (path) => {
     const { dados, corpo } = await abrir(path);
-    return { path, mode: "100644", type: "blob", content: `---\n${yaml.dump(dados, { lineWidth: -1 })}---\n${corpo}` };
+    return { path, mode: "100644", type: "blob", content: path.endsWith(".json") ? JSON.stringify(dados, null, 2) + "\n" : `---\n${yaml.dump(dados, { lineWidth: -1 })}---\n${corpo}` };
   }));
   const novaArvore = await gh("/git/trees", "POST", { base_tree: base.tree.sha, tree });
   const commit = await gh("/git/commits", "POST", { message: "Edição visual pelo site", tree: novaArvore.sha, parents: [ref.object.sha] });
@@ -156,6 +158,26 @@ document.querySelectorAll(".adesivos").forEach((camada) => {
         alterar(camada.dataset.arquivo, campo("largura"), w);
       }
     }, { passive: false });
+  });
+});
+
+// ---------- apostas da Cápsula: cada clique na caixa passa para em aberto, acertei ou errei ----------
+const APOSTAS = "src/_data/capsula/apostas.json";
+const MARCAS = { aberta: "", acertei: "✓", errei: "×" };
+document.querySelectorAll("[data-aposta]").forEach((li) => {
+  li.querySelector("button").addEventListener("click", async () => {
+    const i = Number(li.dataset.aposta);
+    const { dados } = await abrir(APOSTAS);
+    // a página publicada pode estar atrás do arquivo: não marca a aposta errada
+    if (dados.apostas?.[i]?.texto !== li.querySelector("span").textContent) return atualizarBarra("as apostas mudaram: recarregue a página");
+    const estados = Object.keys(MARCAS);
+    const novo = estados[(estados.indexOf(dados.apostas[i].resultado || "aberta") + 1) % estados.length];
+    li.className = novo;
+    li.querySelector("button").textContent = MARCAS[novo];
+    li.querySelector("small").textContent = novo === "aberta" ? "" : novo;
+    await alterar(APOSTAS, `apostas.${i}.resultado`, novo);
+    const quantas = (r) => document.querySelectorAll(`[data-aposta].${r}`).length;
+    document.querySelector(".capsula-placar").textContent = `certas: ${quantas("acertei")} · erradas: ${quantas("errei")} · em aberto: ${quantas("aberta")}`;
   });
 });
 

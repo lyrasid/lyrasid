@@ -1,4 +1,77 @@
 {
   "titulo": "Apostas para 2027",
-  "apostas": []
+  "apostas": [
+    {
+      "texto": "Finalizar o Observatório de Streptococcus",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Escrever o artigo sobre a 1ª edição do Pint of Science em Barretos",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Estudar política e filosofia",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Planejar atuação política junto ao PT",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Realizar manutenção periódica",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Me cuidar mais - organizar check-ups médicos",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Tirar mais fotos",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Fazer mais atividades físicas - comprar uma bike",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Realizar duas viagens no ano",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Organizar plano de carreira",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Ler dois livros de ficção",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Finalizar o app financeiro",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Planejar doutorado (para 27 ou 28)",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Participar da organização do EBDC",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Organizar Pint of Science em Barretos",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Organizar o ano de 2027 para a newsletter",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Ser mais ativo na Comunicação Científica",
+      "resultado": "aberta"
+    },
+    {
+      "texto": "Economizar 6 mil reais no ano",
+      "resultado": "aberta"
+    }
+  ]
 }

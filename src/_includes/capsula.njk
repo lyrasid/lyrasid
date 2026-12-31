@@ -205,7 +205,7 @@ layout: base.njk
       {% if placar.total %}
       <ol>
         {%- for a in c.apostas.apostas %}{% if a.texto %}
-        <li class="{{ a.resultado or 'aberta' }}"><b aria-hidden="true">{% if a.resultado == "acertei" %}✓{% elif a.resultado == "errei" %}×{% endif %}</b><span>{{ a.texto }}</span><small>{% if a.resultado == "acertei" or a.resultado == "errei" %}{{ a.resultado }}{% endif %}</small></li>
+        <li class="{{ a.resultado or 'aberta' }}" data-aposta="{{ loop.index0 }}"><button type="button" class="capsula-caixa" aria-label="Marcar: {{ a.texto }}">{% if a.resultado == "acertei" %}✓{% elif a.resultado == "errei" %}×{% endif %}</button><span>{{ a.texto }}</span><small>{% if a.resultado == "acertei" or a.resultado == "errei" %}{{ a.resultado }}{% endif %}</small></li>
         {%- endif %}{% endfor %}
       </ol>
       <p class="capsula-placar">certas: {{ placar.acertei }} · erradas: {{ placar.errei }} · em aberto: {{ placar.aberta }}</p>
