@@ -7,7 +7,7 @@
         { "numero": "6", "nome": "lugares" },
         { "numero": "5", "nome": "shows" },
         { "numero": "14", "nome": "jogos" },
-        { "numero": "158", "nome": "fotos nesta cápsula" }
+        { "numero": "163", "nome": "fotos nesta cápsula" }
       ]
     },
     {
@@ -52,12 +52,46 @@
     },
     {
       "type": "fotos",
-      "titulo": "Outubro a dezembro",
+      "titulo": "Outubro",
       "fotos": [
         { "imagem": "/midia/capsula-2026/10-outubro-17.webp", "legenda": "Eleições" },
+        { "imagem": "/midia/capsula-2026/10-outubro-06.webp", "legenda": "Manifestação de vira voto" },
+        { "imagem": "/midia/capsula-2026/10-outubro-08.webp", "legenda": "Todo mundo fazendo o L" },
+        { "imagem": "/midia/capsula-2026/10-outubro-19.webp", "legenda": "Pés enfaixados" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Segundo turno",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/10-outubro-01.webp", "legenda": "Bandeira na rua" },
+        { "imagem": "/midia/capsula-2026/10-outubro-13.webp", "legenda": "A manchete do dia seguinte" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Novembro",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/11-novembro-03.webp", "legenda": "Gatinha resgatada" },
         { "imagem": "/midia/capsula-2026/11-novembro-07.webp", "legenda": "Litoral" },
-        { "imagem": "/midia/capsula-2026/11-novembro-08.webp", "legenda": "Filiação ao PT" },
-        { "imagem": "/midia/capsula-2026/12-dezembro-12.webp", "legenda": "Dezembro" }
+        { "imagem": "/midia/capsula-2026/11-novembro-08.webp", "legenda": "Filiação ao PT" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Dezembro",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/12-dezembro-14.webp", "legenda": "Um brinde" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-15.webp", "legenda": "Lira no circo" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-12.webp", "legenda": "" }
+      ]
+    },
+    {
+      "type": "fotos",
+      "titulo": "Fim de ano",
+      "fotos": [
+        { "imagem": "/midia/capsula-2026/12-dezembro-16.webp", "legenda": "Soneca coletiva" },
+        { "imagem": "/midia/capsula-2026/12-dezembro-17.webp", "legenda": "Piquenique no Lago" }
       ]
     },
     { "type": "mapa", "titulo": "Por onde andei" },
